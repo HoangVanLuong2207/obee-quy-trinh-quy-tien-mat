@@ -89,10 +89,9 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 .g svg{position:absolute;inset:0;width:100%;height:100%}
 .g polygon{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
 .g span{position:relative;font-size:12.5px;font-weight:600;line-height:1.2;max-width:84px}
-.end{position:absolute;width:24px;height:24px;border-radius:50%;border:4px solid var(--red);background:var(--paper);padding:0}
-.end.ok{border-color:var(--ink)}
-.end span{position:absolute;top:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:var(--red)}
-.end.ok span{color:var(--ink)}
+.end{position:absolute;width:160px;height:44px;border-radius:22px;border:3px solid var(--ink);background:var(--paper);font-size:13px;font-weight:700;padding:0 10px}
+.end.r{border-color:var(--red);color:var(--red);background:var(--redbg)}
+.end:hover{box-shadow:0 0 0 3px var(--bluebg)}
 .n{width:176px}
 .n.dm{width:156px;height:112px;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;text-align:center}
 .n.dm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -150,7 +149,7 @@ const TWOFA='Nhập mã 6 số của ứng dụng xác thực cho mỗi quyết 
 /* Ba quy trình. Làn dọc theo đối tượng, thời gian chạy từ trên xuống.
    pos: id -> [làn, hàng, câu hỏi nếu bước là hình thoi]. g: hình thoi hệ thống [id, làn, hàng, câu hỏi]. end: điểm kết thúc [id, gắn với, nhãn, bước mở khi bấm]. */
 const P=[
-{id:'dx',name:'Đề xuất thu chi',rows:13,lanes:[
+{id:'dx',name:'Đề xuất thu chi',rows:15,lanes:[
  ['nd','Người đề nghị','Mọi nhân viên'],
  ['bp','Trưởng bộ phận','Nhánh CTO: thêm CTO'],
  ['kt','Kế toán trưởng','Chọn nguồn tiền'],
@@ -159,13 +158,13 @@ const P=[
  ['ht','Hệ thống','Tự động'],
  ['tq','Thủ quỹ','Chi, thu tiền thật']],
  pos:{'1':['nd',0],'E1':['nd',1],'2':['bp',1,'Trưởng BP duyệt?'],'S1':['ht',0],'S2':['ht',1],'E2':['nd',2],'3':['kt',2,'Duyệt và chọn nguồn?'],
-  '4':['cf',3,'CFO duyệt?'],'5':['ce',4,'CEO duyệt?'],'E3':['ht',4],'E4':['ce',5],
-  '6':['ht',6],'7':['tq',7],'E6':['ht',8],'8':['nd',10],'E5':['tq',10],'9':['ht',11],'10':['nd',12]},
- g:[['G6','ht',5,'Nguồn đủ số dư?'],['G7','tq',8,'Dữ liệu hợp lệ?'],['G8','tq',9,'Người đề nghị còn làm việc?'],['G10','ht',12,'Là tạm ứng?']],
- end:[['X1','E3','Kết thúc','E3'],['F1','G10','Không: hoàn thành','9']],
+  '4':['cf',3,'CFO duyệt?'],'5':['ce',4,'CEO duyệt?'],'E3':['ht',4],'E4':['ce',6],
+  '6':['ht',7],'7':['tq',8],'E6':['ht',9],'8':['nd',11],'E5':['tq',11],'9':['ht',12],'10':['nd',13]},
+ g:[['G6','ht',6,'Nguồn đủ số dư?'],['G7','tq',9,'Dữ liệu hợp lệ?'],['G8','tq',10,'Người đề nghị còn làm việc?'],['G10','ht',13,'Là tạm ứng?']],
+ end:[['X1','E3','Kết thúc: từ chối','E3','ht',5,'r'],['F1','G10','Kết thúc: hoàn thành','9','ht',14,'','Không']],
  edges:[
  ['1','2','r','t','Gửi phê duyệt'],['1','E1','b','t','Rút lại khi chưa ai duyệt','r'],
- ['2','3','b','t','Duyệt'],['3','4','b','t','Duyệt'],['4','5','b','t','Duyệt'],['5','G6','b','t','Duyệt'],
+ ['2','3','b','t','Duyệt'],['3','4','b','t','Duyệt'],['4','5','b','t','Duyệt'],['5','G6','b','t','Duyệt','',{y:10+6*134+6}],
  ['2','E2','l','r','Trả về','r',{lf:1,tf:.3}],['3','E2','l','r','Trả về','r',{tf:.7}],['4','E2','l','b','Trả về','r',{lf:1}],['5','E2','l','b','Trả về','r',{lf:1}],
  ['E2','1','l','l','','r',{x:16,tf:.3}],
  ['2','E3','r','l','Từ chối','r',{x:1192,lf:1}],['3','E3','r','l','Từ chối','r',{x:1192,lf:1}],['4','E3','r','l','Từ chối','r',{x:1192,lf:1}],['5','E3','r','l','Từ chối','r'],
@@ -174,16 +173,16 @@ const P=[
  ['G7','G8','b','t','Hợp lệ'],['G8','8','l','t','Còn làm việc'],['G8','E5','b','t','Đã nghỉ việc','r'],
  ['8','9','b','t','Đủ hai xác nhận'],['E5','9','b','r'],['9','G10','b','t'],['G10','10','l','r','Có'],
  ['10','1','l','l','','',{x:6,tf:.7}]]},
-{id:'dc',name:'Điều chỉnh quỹ',rows:7,lanes:[
+{id:'dc',name:'Điều chỉnh quỹ',rows:8,lanes:[
  ['ns','Nhân sự tài chính','Lập điều chỉnh'],
  ['kt','Kế toán trưởng','Cấp duyệt 1'],
  ['cf','CFO','Cấp duyệt 2'],
  ['ce','CEO','Cấp duyệt cuối'],
  ['tt','Kế toán thanh toán','Chuyển tiền thật, chỉ trên web'],
  ['ht','Hệ thống','Tự động']],
- pos:{'D1':['ns',0],'D2':['kt',1,'Kế toán trưởng duyệt?'],'E8':['ns',2],'D3':['cf',2,'CFO duyệt?'],'D4':['ce',3,'CEO duyệt?'],'D5':['tt',4],'E9':['ht',3],'D6':['ht',6],'E7':['tt',6]},
+ pos:{'D1':['ns',0],'D2':['kt',1,'Kế toán trưởng duyệt?'],'E8':['ns',2],'D3':['cf',2,'CFO duyệt?'],'D4':['ce',3,'CEO duyệt?'],'E9':['ht',3],'D5':['tt',4],'D6':['ht',6],'E7':['tt',6]},
  g:[['GD5','tt',5,'Chuyển được tiền?']],
- end:[['X2','E9','Kết thúc','E9']],
+ end:[['X2','E9','Kết thúc: từ chối','E9','ht',4,'r'],['X3','D6','Kết thúc: hoàn thành','D6','ht',7,''],['X4','E7','Kết thúc: đã hủy','E7','tt',7,'r']],
  edges:[
  ['D1','D2','r','t','Gửi duyệt'],['D2','D3','b','t','Duyệt'],['D3','D4','b','t','Duyệt'],['D4','D5','b','t','Duyệt'],
  ['D2','E8','l','r','Trả về','r',{lf:1,tf:.3}],['D3','E8','l','r','Trả về','r',{tf:.7}],['D4','E8','l','b','Trả về','r',{lf:1}],
@@ -422,18 +421,19 @@ function render(i){
  '<svg id="sv"></svg>'+
  Object.entries(p.pos).map(([id,[l,r,q]])=>{const n=byId[id];return q?`<button type="button" class="n dm" id="n-${id}" data-r="${r}" style="left:${lx[l]+(LW-156)/2}px" aria-label="${n.t}"><svg viewBox="0 0 156 112"><polygon points="78,2 154,56 78,110 2,56"/></svg><span><i>${id}</i>${q}</span></button>`:`<button type="button" class="n ${n.k||''}" id="n-${id}" data-r="${r}" style="left:${lx[l]+(LW-176)/2}px"><b><i>${id}</i>${n.t}</b><span class="pill">${n.st}</span></button>`}).join('')+
  p.g.map(([id,l,r,q])=>`<div class="g" id="n-${id}" style="${cell(l,r,132,96)}"><svg viewBox="0 0 132 96"><polygon points="66,2 130,48 66,94 2,48"/></svg><span>${q}</span></div>`).join('')+
- p.end.map(([id,g,lab,go])=>`<button type="button" class="end${id.startsWith('F')?' ok':''}" id="n-${id}" data-at="${g}" data-go="${go}" aria-label="${lab}"><span>${lab}</span></button>`).join('');
+ p.end.map(([id,g,lab,go,l,r,c])=>`<button type="button" class="end ${c}" id="n-${id}" data-go="${go}" style="${cell(l,r,160,44)}">${lab}</button>`).join('');
  cv.querySelectorAll('.n').forEach(e=>{e.style.top=(10+(+e.dataset.r)*RH+(RH-e.offsetHeight)/2)+'px';e.onclick=()=>show(ORDER.indexOf(e.id.slice(2)))});
- cv.querySelectorAll('.end').forEach(e=>{const a=document.getElementById('n-'+e.dataset.at);e.style.left=(a.offsetLeft+a.offsetWidth+12)+'px';e.style.top=(a.offsetTop+a.offsetHeight/2-12)+'px';e.onclick=()=>show(ORDER.indexOf(e.dataset.go))});
+ cv.querySelectorAll('.end').forEach(e=>e.onclick=()=>show(ORDER.indexOf(e.dataset.go)));
  draw(p);scale();
  if(cur>=0)document.getElementById('n-'+ORDER[cur])?.classList.add('on')}
 function draw(p){
  const sv=document.getElementById('sv');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('width',W);sv.setAttribute('height',H);
  let o='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute);stroke:none"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red);stroke:none"/></marker></defs>';
- const ends=p.end.map(([id,g])=>[g,id,'r','l','',id.startsWith('F')?'':'r']);
+ const ends=p.end.map(([id,g,,,,,c,lab])=>[g,id,'b','t',lab||'',c]);
  for(const [a,b,fs,ts,lab,c,opt={}] of [...p.edges,...ends]){
   const q0=pt(a,fs),q=pt(b,ts,opt.tf),h1=/[lr]/.test(fs),h2=/[lr]/.test(ts);let pts;
   if(opt.x!=null)pts=[q0,[opt.x,q0[1]],[opt.x,q[1]],q];
+  else if(opt.y!=null)pts=[q0,[q0[0],opt.y],[q[0],opt.y],q];
   else if(h1&&h2)pts=q0[1]==q[1]?[q0,q]:[q0,[(q0[0]+q[0])/2,q0[1]],[(q0[0]+q[0])/2,q[1]],q];
   else if(!h1&&!h2)pts=q0[0]==q[0]?[q0,q]:[q0,[q0[0],(q0[1]+q[1])/2],[q[0],(q0[1]+q[1])/2],q];
   else if(h1)pts=[q0,[q[0],q0[1]],q];else pts=[q0,[q0[0],q[1]],q];
