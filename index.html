@@ -143,7 +143,7 @@ const CAP={
 'af17-a':'Số dư hiện tại và dự kiến sau chuyển','af17-b':'Nhập ngày, lý do lệch, file xác minh','af17-c':'Điều chỉnh đã hoàn thành','af17-d':'Tab Điều chuyển',
 'af18-a':'Tổng hợp quỹ','af18-b':'Xếp hạng khoản mục','af18-c':'Ma trận chi tiết 12 tháng','af18-d':'Sổ chi tiết khoản Thu - Chi','af18-e':'Sổ quỹ tiền mặt',
 'af19-a':'Menu Danh mục và Thiết lập','af19-b':'Danh sách khoản thu / chi','af19-c':'Thêm khoản thu / chi','af20-a':'Danh sách nguồn tiền quỹ','af20-b':'Thêm nguồn tiền quỹ',
-'af21-a':'Danh sách loại tiền tệ','af22-a':'Tuyến Nhánh CFO: các cấp duyệt và bộ phận áp dụng','af23-a':'Bắt buộc chứng từ và Khóa kỳ'};
+'af21-a':'Danh sách loại tiền tệ','af22-a':'Tuyến phê duyệt: các cấp duyệt và bộ phận áp dụng','af23-a':'Bắt buộc chứng từ và Khóa kỳ'};
 const TWOFA='Nhập mã 6 số của ứng dụng xác thực cho mỗi quyết định (S2).';
 
 /* Ba quy trình. Làn dọc theo đối tượng, thời gian chạy từ trên xuống.
@@ -151,7 +151,7 @@ const TWOFA='Nhập mã 6 số của ứng dụng xác thực cho mỗi quyết 
 const P=[
 {id:'dx',name:'Đề xuất thu chi',rows:15,lanes:[
  ['nd','Người đề nghị','Mọi nhân viên'],
- ['bp','Trưởng bộ phận','Nhánh CTO: thêm CTO'],
+ ['bp','Trưởng bộ phận','Cấp duyệt đầu'],
  ['kt','Kế toán trưởng','Chọn nguồn tiền'],
  ['cf','CFO','Giám đốc tài chính'],
  ['ce','CEO','Cấp duyệt cuối'],
@@ -213,13 +213,13 @@ auto:['Thu hồi: về Nháp, không gửi thông báo cho người duyệt.','H
 hum:['Hủy phải nhập lý do; lý do hiện lại ở chi tiết đề xuất.'],
 after:['Thu hồi: sửa và gửi lại như bước 1. Hủy: kết thúc, không mở lại.'],
 rules:['Nút Thu hồi và Hủy mờ khi đã có cấp duyệt. Đã có cấp duyệt thì không ai hủy được, kể cả người duyệt.']},
-{id:'2',p:'dx',l:'bp',c:1,t:'Duyệt đề xuất',who:'Trưởng BP (Nhánh CTO: thêm cấp CTO)',st:'Chờ Kế toán trưởng',af:'QT-WEB-AF-008, 009',img:['af08-a','af09-a','af09-b','af09-c','af04-b','af08-b'],
+{id:'2',p:'dx',l:'bp',c:1,t:'Duyệt đề xuất',who:'Trưởng bộ phận',st:'Chờ Kế toán trưởng',af:'QT-WEB-AF-008, 009',img:['af08-a','af09-a','af09-b','af09-c','af04-b','af08-b'],
 sum:'Người duyệt mở Phê duyệt đề xuất, phạm vi Chờ tôi duyệt, xem khoản mục và chọn một trong ba: Duyệt hồ sơ, Yêu cầu chỉnh sửa, Từ chối.',
 why:'Trưởng bộ phận xác nhận khoản thu chi là cần cho bộ phận trước khi sang kế toán.',
 auto:['Chỉ người đang đến lượt thấy đề xuất ở Chờ tôi duyệt và có nút Xử lý phê duyệt.','Cấp duyệt theo vai trò: mọi người giữ vai trò đều thấy và nhận thông báo; người duyệt đầu tiên chốt cấp.','Ghi chữ ký của lượt duyệt: người, cấp, thời điểm, ý kiến.','Chuyển lượt và báo cấp sau.'],
 hum:['Đọc tab Khoản mục và Lịch sử phê duyệt.','Ý kiến không bắt buộc khi duyệt; bắt buộc khi trả về hoặc từ chối (tối đa 1000 ký tự).',TWOFA],
 after:['Đề xuất sang cấp sau.','Từ lúc có cấp duyệt, người đề nghị không thu hồi, không hủy được nữa.'],
-rules:['Duyệt cả đề xuất, không duyệt từng khoản. Muốn bỏ khoản thì Yêu cầu chỉnh sửa.','Người duyệt không hủy hộ; muốn dừng thì Từ chối.','Nhánh CTO (Technical Div. và các phòng con): Trưởng BP → CTO → Kế toán trưởng → CFO → CEO.','Duyệt được trên web và app O-Bee.'],
+rules:['Duyệt cả đề xuất, không duyệt từng khoản. Muốn bỏ khoản thì Yêu cầu chỉnh sửa.','Người duyệt không hủy hộ; muốn dừng thì Từ chối.','Duyệt được trên web và app O-Bee.'],
 iss:'Bấm hai lần, hoặc đề xuất vừa bị thu hồi / hủy khi đang mở hộp: chỉ một kết quả được ghi, lần sau báo đề xuất không còn chờ duyệt.'},
 {id:'E2',p:'dx',l:'bp',c:2,k:'e',t:'Yêu cầu chỉnh sửa',who:'Người duyệt bất kỳ cấp → người đề nghị sửa',st:'Yêu cầu chỉnh sửa',af:'QT-WEB-AF-006, 009',img:['af09-d','af09-e','af06-a','af06-b','af06-c'],
 sum:'Người duyệt ở bất kỳ cấp nào trả về kèm lý do. Người đề nghị sửa rồi bấm Gửi lại phê duyệt; đề xuất duyệt lại từ cấp đầu.',
@@ -238,7 +238,7 @@ rules:['Vượt số dư chỉ cảnh báo, vẫn cho duyệt. Việc chặn n�
 iss:'Không thấy nguồn nào để chọn: kiểm tra Danh mục nguồn tiền (C1) có nguồn đang hoạt động cùng loại tiền.'},
 {id:'4',p:'dx',l:'cf',c:3,t:'Duyệt đề xuất',who:'CFO – Giám đốc tài chính',st:'Chờ CEO',af:'QT-WEB-AF-009',img:['af09-b','af09-c'],
 sum:'CFO xem đề xuất đã có nguồn tiền và chọn Duyệt hồ sơ, Yêu cầu chỉnh sửa hoặc Từ chối.',
-why:'Tuyến mặc định Nhánh CFO đi đủ bốn cấp: Trưởng BP → Kế toán trưởng → CFO → CEO.',
+why:'Tuyến đề xuất thu chi đi đủ bốn cấp: Trưởng BP → Kế toán trưởng → CFO → CEO.',
 auto:['Ghi chữ ký, chuyển lượt CEO và gửi thông báo.'],
 hum:['Xem nguồn đã chọn (không có ô chọn ở cấp này).',TWOFA],
 after:['Đề xuất sang CEO.'],
@@ -382,7 +382,7 @@ after:[],rules:['Không xóa khoản mục, chỉ Ngừng sử dụng.','Tồn b
 sum:'Chọn người hoặc vai trò duyệt cho từng cấp, đánh dấu cấp chọn nguồn tiền và gán tuyến cho bộ phận cấp 1.',
 why:'Đề xuất đi đúng tuyến và đúng người.',
 auto:['Đổi người hoặc vai trò của một cấp: chứng từ đang chạy chưa tới cấp đó chuyển sang người mới, người mới nhận thông báo nếu đang đến lượt.'],
-hum:['Tuyến mẫu Nhánh CFO (mặc định): Trưởng BP → Kế toán trưởng (chọn nguồn) → CFO → CEO.','Nhánh CTO: Trưởng BP → CTO → Kế toán trưởng → CFO → CEO, cho Technical Div. và các phòng con.','Điều chỉnh quỹ: Kế toán trưởng → CFO → CEO.'],
+hum:['Đề xuất thu chi (một tuyến cho mọi bộ phận): Trưởng BP → Kế toán trưởng (chọn nguồn) → CFO → CEO.','Điều chỉnh quỹ: Kế toán trưởng → CFO → CEO.'],
 after:[],rules:['Chỉ chủ công ty cấu hình được tuyến.','Đổi gán bộ phận chỉ ảnh hưởng đề xuất gửi sau; gỡ bộ phận thì dùng lại tuyến mặc định.','Vai trò đang được dùng ở tuyến hoặc đang có chứng từ chờ thì không xóa được.']},
 {id:'C3',p:'tl',l:'kt',c:2,k:'s',t:'Cài đặt quỹ và khóa kỳ',who:'Kế toán trưởng',st:'Cuối tháng',af:'QT-WEB-AF-023',img:['af23-a'],
 sum:'Bật bắt buộc chứng từ theo loại đề xuất; khóa sổ theo tháng.',
