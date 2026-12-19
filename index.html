@@ -62,6 +62,8 @@ svg text.r{fill:var(--red)}
 .meta{font-size:14px;color:var(--mute);margin:0 0 12px}
 .meta b{color:var(--ink);font-weight:600}
 .sum{background:var(--bluebg);border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.scrs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.scrs .scr{margin:0}
+.scr.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
 .scr{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:14px;margin:0 0 14px}
 .pb h3{font-size:13px;font-weight:700;color:var(--blue);margin:16px 0 4px}
 .pb ul{margin:0;padding-left:18px;font-size:15px}
@@ -117,7 +119,7 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="lbar" id="lbar"></div>
 <div class="flow" id="wrap"><div id="cv"></div></div>
-<footer>Nguồn: Đặc tả chức năng Quỹ tiền mặt (Web), bản 10/12/2026 – mã luồng QT-WEB-AF, QT-APP-AF, QT-SYS-AF. Ảnh màn hình lấy từ cùng tài liệu.</footer>
+<footer>Nguồn: Đặc tả chức năng Quỹ tiền mặt (Web), bản 10/12/2026 – mã luồng QT-WEB-AF, QT-APP-AF, QT-SYS-AF. Ảnh màn hình lấy từ cùng tài liệu; mockup dùng dữ liệu mẫu.</footer>
 
 <aside id="pn" aria-label="Chi tiết bước">
 <div class="pt"><span id="cnt"></span><span class="sp"></span><button id="prev" type="button">‹ Bước trước</button><button id="next" type="button">Bước sau ›</button><button id="close" type="button" aria-label="Đóng">✕</button></div>
@@ -126,6 +128,7 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 </aside>
 <div id="lb" role="dialog" aria-label="Màn hình"><img id="lbi" alt=""><p id="lbc"></p><div><button id="lbp" type="button">‹ Ảnh trước</button><button id="lbn" type="button">Ảnh sau ›</button><button id="lbx" type="button">Đóng</button></div></div>
 
+<script src="mock.js"></script>
 <script>
 {
 const CAP={
@@ -464,7 +467,7 @@ function show(i){cur=(i+ORDER.length)%ORDER.length;const n=byId[ORDER[cur]];cons
  pb.innerHTML=`<h2 class="${n.k||''}"><i>${n.id}</i><span>${n.t}<span class="tag ${n.k=='e'?'e':''}">${KIND[n.k]}</span></span></h2>
  <p class="meta">Làn: <b>${lane}</b> · Người làm: <b>${n.who}</b> · Trạng thái sau: <b>${n.st}</b> · ${n.af}</p>
  <div class="sum">${n.sum}</div>
- ${n.img.length?`<button type="button" class="scr" id="scr">Xem màn hình (${n.img.length} ảnh) ›</button>`:''}
+ ${MOCK.has(n.id)||n.img.length?`<div class="scrs">${MOCK.has(n.id)?'<button type="button" class="scr" id="mkgo">Thử trên mockup ›</button>':''}${n.img.length?`<button type="button" class="scr ${MOCK.has(n.id)?'alt':''}" id="scr">Ảnh màn hình thật (${n.img.length}) ›</button>`:''}</div>`:''}
  <h3>Vì sao cần bước này</h3><p class="t">${n.why}</p>
  ${sec('Hệ thống tự làm',n.auto)}${sec('Người làm',n.hum)}${sec('Sau bước này',n.after)}${sec('Quy tắc',n.rules)}
  ${n.iss?`<div class="iss"><b>Khi gặp sự cố:</b> ${n.iss}</div>`:''}`;
@@ -472,7 +475,9 @@ function show(i){cur=(i+ORDER.length)%ORDER.length;const n=byId[ORDER[cur]];cons
  nx.innerHTML=`Bước tiếp theo <button type="button" id="gonx">${m.id} · ${m.t} ›</button>`;
  document.getElementById('gonx').onclick=()=>show(cur+1);
  const s=document.getElementById('scr');if(s)s.onclick=()=>lbOpen(n.img,0);
+ const g=document.getElementById('mkgo');if(g)g.onclick=()=>mockFrom(n.id);
  pn.classList.add('open');pb.scrollTop=0}
+function mockFrom(id){MOCK.open(id,()=>{show(cur+1);const k=ORDER[cur];if(MOCK.has(k)&&byId[k].p==byId[id].p)mockFrom(k)})}
 function close(){pn.classList.remove('open');document.querySelectorAll('.n.on').forEach(e=>e.classList.remove('on'));cur=-1}
 document.getElementById('prev').onclick=()=>show(cur-1);
 document.getElementById('next').onclick=()=>show(cur+1);
@@ -488,7 +493,7 @@ document.getElementById('lbx').onclick=()=>lb.classList.remove('open');
 lb.onclick=e=>{if(e.target==lb)lb.classList.remove('open')};
 addEventListener('keydown',e=>{
  if(lb.classList.contains('open')){if(e.key=='Escape')lb.classList.remove('open');if(e.key=='ArrowRight')lbOpen(L,li2+1);if(e.key=='ArrowLeft')lbOpen(L,li2-1);return}
- if(cur<0)return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});
+ if(cur<0||MOCK.isOpen())return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});
 
 render(0);document.fonts?.ready.then(()=>render(pi));
 }
