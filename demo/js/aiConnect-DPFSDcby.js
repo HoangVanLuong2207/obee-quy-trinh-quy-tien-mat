@@ -1,0 +1,1 @@
+var e=`Trợ lý AI`,t=`MCP`,n=`Hội thoại được chia sẻ`,r={assistant:e,routeTitle:`MCP`,sharedConversation:n};export{e as assistant,r as default,t as routeTitle,n as sharedConversation};

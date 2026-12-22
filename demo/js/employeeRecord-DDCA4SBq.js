@@ -1,0 +1,1 @@
+var e=`This feature is currently in development.`,t={routeTitle:`Evaluations`},n={routeTitle:`Employee history`},r=`Employee records`,i={routeTitle:`Skills & competencies`},a={developmentNotice:e,evaluation:t,history:n,routeTitle:r,skills:i};export{a as default,e as developmentNotice,t as evaluation,n as history,r as routeTitle,i as skills};

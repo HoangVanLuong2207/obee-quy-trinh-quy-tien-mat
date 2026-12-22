@@ -1,0 +1,1 @@
+function e(e,t){let[n=0,r=1]=t.split(`-`).map(Number),i=[],a=n*12+(r-1)-1,o=e===null?a-12:Number(e.slice(0,4))*12+Number(e.slice(5,7))-1;for(;a>o;--a)i.push(`${Math.floor(a/12)}-${String(a%12+1).padStart(2,`0`)}`);return i}function t(e){return`${e.slice(5,7)}/${e.slice(0,4)}`}export{e as n,t};

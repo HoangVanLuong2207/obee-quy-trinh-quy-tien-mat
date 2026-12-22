@@ -1,0 +1,1 @@
+var e=`VOC`,t={unavailable:`The VOC portal is unavailable. Please try again later.`},n={routeTitle:`VOC`,errors:t};export{n as default,t as errors,e as routeTitle};

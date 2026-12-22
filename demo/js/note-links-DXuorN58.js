@@ -1,0 +1,1 @@
+var e=/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi,t=/[).,;:!?\]]+$/;function n(n){let r=[],i=0;for(let a of n.matchAll(e)){let e=a[0].replace(t,``);a.index>i&&r.push({kind:`text`,text:n.slice(i,a.index)}),r.push({href:e.toLowerCase().startsWith(`www.`)?`https://${e}`:e,kind:`link`,text:e}),i=a.index+e.length}return i<n.length&&r.push({kind:`text`,text:n.slice(i)}),r}export{n as t};

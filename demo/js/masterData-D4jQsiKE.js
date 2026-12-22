@@ -1,0 +1,1 @@
+var e=`Masterdata`,t={routeTitle:e};export{t as default,e as routeTitle};

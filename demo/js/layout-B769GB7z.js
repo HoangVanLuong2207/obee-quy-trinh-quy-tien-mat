@@ -1,0 +1,1 @@
+var e=`Management mode`,t=`Workspace`,n={management:e,workspace:t};export{n as default,e as management,t as workspace};

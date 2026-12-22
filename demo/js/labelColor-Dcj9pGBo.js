@@ -1,0 +1,1 @@
+var e=`自定义颜色`,t={custom:e};export{e as custom,t as default};

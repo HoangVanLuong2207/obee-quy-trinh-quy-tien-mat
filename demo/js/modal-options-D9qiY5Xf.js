@@ -1,0 +1,1 @@
+var e={closeOnClickModal:!1,draggable:!0},t={lg:`w-[1040px]`,md:`w-[720px]`,sm:`w-[520px]`,xl:`w-[1180px]`};export{t as n,e as t};

@@ -1,0 +1,1 @@
+var e=[`sunday`,`monday`,`tuesday`,`wednesday`,`thursday`,`friday`,`saturday`];function t(t,n=!1){return`weekday-tint weekday-tint-${e[new Date(`${t}T00:00:00Z`).getUTCDay()]}${n?` weekday-tint-muted`:``}`}export{t};

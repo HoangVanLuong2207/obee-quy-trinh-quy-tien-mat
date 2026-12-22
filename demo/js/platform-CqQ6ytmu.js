@@ -1,0 +1,1 @@
+var e=`Platform`,t={routeTitle:`Platform roles`},n={routeTitle:e,roles:t};export{n as default,t as roles,e as routeTitle};

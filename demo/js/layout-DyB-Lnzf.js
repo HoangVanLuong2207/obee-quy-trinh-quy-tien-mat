@@ -1,0 +1,1 @@
+var e=`Chế độ quản lý`,t=`Không gian làm việc`,n={management:e,workspace:t};export{n as default,e as management,t as workspace};

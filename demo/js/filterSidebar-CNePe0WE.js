@@ -1,0 +1,1 @@
+var e=`Filters`,t=`{count} active filters`,n=`Reset`,r=`Search`,i=`Close filters`,a=`Resize filter panel`,o=`Created date`,s=`All`,c={title:e,appliedCount:t,reset:n,apply:r,close:i,resizeSidebar:a,createdAt:o,all:`All`};export{s as all,t as appliedCount,r as apply,i as close,o as createdAt,c as default,n as reset,a as resizeSidebar,e as title};

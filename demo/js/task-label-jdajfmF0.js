@@ -1,0 +1,2 @@
+function e(e){var t,n;return e.title.trim()===``?(t=((n=e.notes)==null?``:n).split(`
+`).map(e=>e.trim()).find(e=>e!==``))==null?``:t:e.title}function t(e){var t;return e.title.trim()===``?(t=e.notes)==null?``:t:e.title}export{e as n,t};

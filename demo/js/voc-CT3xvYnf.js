@@ -1,0 +1,1 @@
+var e=`VOC`,t={unavailable:`VOC 门户暂时不可用，请稍后重试。`},n={routeTitle:`VOC`,errors:t};export{n as default,t as errors,e as routeTitle};

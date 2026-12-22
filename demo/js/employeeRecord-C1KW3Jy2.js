@@ -1,0 +1,1 @@
+var e=`此功能正在开发中。`,t={routeTitle:`绩效评估`},n={routeTitle:`员工历史`},r=`员工档案`,i={routeTitle:`技能与能力`},a={developmentNotice:e,evaluation:t,history:n,routeTitle:r,skills:i};export{a as default,e as developmentNotice,t as evaluation,n as history,r as routeTitle,i as skills};

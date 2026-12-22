@@ -1,0 +1,1 @@
+var e=`Cập nhật mật khẩu`,t=`Cập nhật thông tin cơ bản`,n={updatePassword:e,updateBasicProfile:t};export{n as default,t as updateBasicProfile,e as updatePassword};

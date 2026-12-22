@@ -1,0 +1,1 @@
+window._VBEN_ADMIN_PRO_APP_CONF_={"VITE_GLOB_BACKEND_URL":"http://127.0.0.1:8000","VITE_GLOB_REVERB_APP_KEY":"obee-local-key","VITE_GLOB_REVERB_HOST":"obee.local","VITE_GLOB_REVERB_PORT":"8080","VITE_GLOB_REVERB_SCHEME":"http"};Object.freeze(window._VBEN_ADMIN_PRO_APP_CONF_);Object.defineProperty(window,"_VBEN_ADMIN_PRO_APP_CONF_",{configurable:false,writable:false,});

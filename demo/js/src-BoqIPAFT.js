@@ -1,0 +1,1 @@
+import{t as e}from"./preferences-8_K0eOTH.js";var{getPreferences:t,getCustomPreferences:n,getInitialCustomPreferences:r,getInitialPreferences:i,getPreferencesExtension:a,updatePreferences:o,updateCustomPreferences:s,resetPreferences:c,clearCache:l,initPreferences:u}=e,d=t();export{d as a,o as c,u as i,n,c as o,i as r,s,l as t};

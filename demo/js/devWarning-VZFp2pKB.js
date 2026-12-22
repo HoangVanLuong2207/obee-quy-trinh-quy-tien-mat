@@ -1,0 +1,1 @@
+import{M as e}from"./useConfigInject-D7Gi0ME9.js";var t=((t,n,r)=>{e(t,`[ant-design-vue: ${n}] ${r}`)});export{t};

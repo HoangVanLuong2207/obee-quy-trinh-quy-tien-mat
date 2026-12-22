@@ -1,0 +1,1 @@
+function e(e){let t=[`B`,`KB`,`MB`,`GB`,`TB`],n=e,r=0;for(;n>=1024&&r<t.length-1;)n/=1024,r++;return`${r===0?n:n.toFixed(1)} ${t[r]}`}function t(e){var t,n;return(t=(n=/\d+(?:\.\d+)+/.exec(e))==null?void 0:n[0])==null?e:t}export{t as n,e as t};

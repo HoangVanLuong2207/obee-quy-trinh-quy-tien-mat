@@ -1,0 +1,1 @@
+var e=`VOC`,t={unavailable:`Không mở được cổng VOC. Vui lòng thử lại sau.`},n={routeTitle:`VOC`,errors:t};export{n as default,t as errors,e as routeTitle};

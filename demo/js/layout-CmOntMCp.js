@@ -1,0 +1,1 @@
+var e=`管理模式`,t=`工作区`,n={management:e,workspace:t};export{n as default,e as management,t as workspace};

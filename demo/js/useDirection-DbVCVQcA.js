@@ -1,0 +1,1 @@
+import{c as e}from"./Presence-C3hs_Dfq.js";import{bt as t,g as n}from"./vue.runtime.esm-bundler-RLGo_TSr.js";function r(r){let i=e({dir:t(`ltr`)});return n(()=>{var e;return(r==null?void 0:r.value)||((e=i.dir)==null?void 0:e.value)||`ltr`})}export{r as t};

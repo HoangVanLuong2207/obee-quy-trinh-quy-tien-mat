@@ -1,0 +1,1 @@
+var e=`Nền tảng`,t={routeTitle:`Vai trò nền tảng`},n={routeTitle:e,roles:t};export{n as default,t as roles,e as routeTitle};

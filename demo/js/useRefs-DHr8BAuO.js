@@ -1,0 +1,1 @@
+import{B as e,bt as t}from"./vue.runtime.esm-bundler-RLGo_TSr.js";var n=()=>{let n=t(new Map);return e(()=>{n.value=new Map}),[e=>t=>{n.value.set(e,t)},n]};export{n as t};

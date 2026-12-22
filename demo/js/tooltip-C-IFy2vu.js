@@ -1,0 +1,1 @@
+var e={arrow:!1,hideAction:[`click`],trigger:[`hover`]};function t(e){var t;let n=(t=e.closest(`.chat-message-list`))==null?void 0:t.querySelector(`:scope > .chat-message-popups`);if(!n)throw Error(`The popup is outside the message list`);return n}var n=Symbol(`open message popups`);export{n,t as r,e as t};

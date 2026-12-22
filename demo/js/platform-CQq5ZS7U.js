@@ -1,0 +1,1 @@
+var e=`平台`,t={routeTitle:`平台角色`},n={routeTitle:e,roles:t};export{n as default,t as roles,e as routeTitle};

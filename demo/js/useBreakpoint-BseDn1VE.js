@@ -1,0 +1,1 @@
+import{Ct as e,H as t,U as n}from"./vue.runtime.esm-bundler-RLGo_TSr.js";import{n as r}from"./responsiveObserve-DkndPDFJ.js";function i(){let i=e({}),a=null,o=r();return t(()=>{a=o.value.subscribe(e=>{i.value=e})}),n(()=>{o.value.unsubscribe(a)}),i}export{i as t};

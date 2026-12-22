@@ -1,0 +1,16 @@
+var e=`Reports`,t=`Timesheet {month}`,n=`{count} people`,r=`Earns the lunch allowance`,i={hint:`Point at a cell to see the details of that day.`,title:`Legend`},a={amount:`{kind}: {hours} h`,none:`No hours worked`,worked:`Hours worked`,overtime:`Overtime: {parts} = {converted} h converted`,overtimePart:`{hours} h × {rate}% ({type})`},o=`Left`,s=`Attendance report {month}`,c={month:`Month`,department:`Department`,allDepartments:`All departments`,people:`Employees`,everyone:`Everyone who clocks in`,everyoneHint:`Leave empty for everyone who clocks in, in the chosen departments and those under them if any, including people who left but clocked in, took leave or travelled for work in the month. The Excel file holds exactly the people in the table, in the order shown.`},l={number:`No.`,name:`Full name`,code:`Code`,lunch_days:`Lunch allowance days`},u={work:`Attendance`,business_trip:`Business trip`,annual_leave:`Annual time off`,special_leave:`Special time off`,unpaid_leave:`Unpaid time off`,overtime:`Overtime`,payable:`Payable`,working:`Working days`},d={hours:`Hours`,days:`Days`,required:`Required`,actual:`Actual`,ratio:`Ratio`,converted:`Converted`},f={label:`Display unit`,hours:`Hours`,days:`Days`,both:`Both`},p={work_hours:`Counted in blocks of 30 minutes`,work_days:`Attended hours ÷ 8`,business_trip_days:`Business trip hours ÷ 8`,business_trip_hours:`Hours of the shifts
+an approved business trip covers`,annual_leave_days:`Annual time off hours ÷ 8`,annual_leave_hours:`Hours of the shifts
+approved annual time off covers`,special_leave_days:`Special time off hours ÷ 8`,special_leave_hours:`Hours of the shifts
+approved special time off covers`,unpaid_leave_days:`Unpaid time off hours ÷ 8`,unpaid_leave_hours:`Hours of the shifts
+approved unpaid time off covers`,payable_hours:`Attended
++ business trip
++ annual time off
++ special time off
++ converted overtime hours`,overtime_hours:`Approved overtime worked after the shift,
+counted in blocks of 30 minutes`,overtime_payable_hours:`Sum of each day's overtime hours
+× the overtime rate of its day type
+(Work calendar)`,payable_days:`Payable hours ÷ 8`,required_days:`Assigned shift hours ÷ 8`,working_days:`Attended days
++ Business trip days
++ Standard leave days
++ Special leave days`,working_ratio:`Working days
+÷ Required working days`,lunch_days:`Days attended in both the morning and the afternoon`},m={mon:`Mon`,tue:`Tue`,wed:`Wed`,thu:`Thu`,fri:`Fri`,sat:`Sat`,sun:`Sun`},h={title:`Nobody is on this month’s timesheet`,hint:`Pick another month, or choose employees in the filters.`},g={loadFailed:`The attendance report could not be loaded.`,exportFailed:`The Excel file could not be exported.`,tooManyPeople:`Choose at most {max} people, or leave the filter empty for everyone who clocks in.`},_=`Attendance`,v=`Report`,y={routeTitle:e,title:t,peopleCount:n,lunchDay:r,legend:i,dayTip:a,leftCompany:o,export:`Export to Excel`,fileName:s,filters:c,columns:l,groups:u,units:d,unitMode:f,formulas:p,weekdays:m,empty:h,messages:g,tab:_,viewSwitch:v};export{l as columns,a as dayTip,y as default,h as empty,s as fileName,c as filters,p as formulas,u as groups,o as leftCompany,i as legend,r as lunchDay,g as messages,n as peopleCount,e as routeTitle,_ as tab,t as title,f as unitMode,d as units,v as viewSwitch,m as weekdays};

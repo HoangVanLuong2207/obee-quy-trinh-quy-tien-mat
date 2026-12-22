@@ -1,0 +1,1 @@
+import{a as e}from"./en_US-DLRpcBiB.js";import{K as t,at as n,j as r,vt as i}from"./vue.runtime.esm-bundler-RLGo_TSr.js";function a(a){let o=Symbol(`contextKey`);return{useProvide:(r,a)=>{let s=i({});return t(o,s),n(()=>{e(s,r,a||{})}),s},useInject:()=>r(o,a)||{}}}export{a as t};

@@ -1,0 +1,1 @@
+var e={day:`日`,week:`周`,month:`月`,year:`年`},t=`上一时段`,n=`下一时段`,r=`今天`,i=`上个月`,a=`下个月`,o=`选择视图`,s={viewMode:e,previousPeriod:t,nextPeriod:n,today:r,previousMonth:i,nextMonth:a,selectViewMode:o};export{s as default,a as nextMonth,n as nextPeriod,i as previousMonth,t as previousPeriod,o as selectViewMode,r as today,e as viewMode};

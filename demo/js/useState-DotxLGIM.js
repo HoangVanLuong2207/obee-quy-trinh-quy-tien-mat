@@ -1,0 +1,1 @@
+import{bt as e}from"./vue.runtime.esm-bundler-RLGo_TSr.js";function t(t){let n=typeof t==`function`?t():t,r=e(n);function i(e){r.value=e}return[r,i]}export{t};

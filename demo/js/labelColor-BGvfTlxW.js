@@ -1,0 +1,1 @@
+var e=`Màu khác`,t={custom:e};export{e as custom,t as default};

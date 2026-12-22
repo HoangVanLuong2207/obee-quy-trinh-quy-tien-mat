@@ -1,0 +1,1 @@
+var e=`Bộ lọc`,t=`{count} điều kiện đang áp dụng`,n=`Đặt lại`,r=`Tìm kiếm`,i=`Đóng bộ lọc`,a=`Điều chỉnh độ rộng bộ lọc`,o=`Ngày tạo`,s=`Tất cả`,c={title:e,appliedCount:t,reset:n,apply:r,close:i,resizeSidebar:a,createdAt:o,all:s};export{s as all,t as appliedCount,r as apply,i as close,o as createdAt,c as default,n as reset,a as resizeSidebar,e as title};

@@ -1,0 +1,1 @@
+var e=`Tính năng này đang trong quá trình phát triển.`,t={routeTitle:`Đánh giá`},n={routeTitle:`Lịch sử hồ sơ`},r=`Hồ sơ nhân sự`,i={routeTitle:`Kỹ năng và năng lực`},a={developmentNotice:e,evaluation:t,history:n,routeTitle:r,skills:i};export{a as default,e as developmentNotice,t as evaluation,n as history,r as routeTitle,i as skills};

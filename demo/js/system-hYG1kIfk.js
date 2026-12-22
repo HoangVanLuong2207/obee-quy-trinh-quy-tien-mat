@@ -1,0 +1,1 @@
+var e=`Hệ thống`,t={routeTitle:e};export{t as default,e as routeTitle};

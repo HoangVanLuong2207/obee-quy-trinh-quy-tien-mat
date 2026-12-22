@@ -1,0 +1,1 @@
+var e=`AI 助手`,t=`MCP`,n=`共享的对话`,r={assistant:e,routeTitle:`MCP`,sharedConversation:n};export{e as assistant,r as default,t as routeTitle,n as sharedConversation};

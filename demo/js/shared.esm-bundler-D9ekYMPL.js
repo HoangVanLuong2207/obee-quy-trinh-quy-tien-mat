@@ -1,0 +1,1 @@
+Object.freeze({}),Object.freeze([]),Array.isArray;var e=e=>typeof e==`function`,t=e=>typeof e==`string`,n=e=>typeof e==`object`&&!!e;export{n,t as r,e as t};

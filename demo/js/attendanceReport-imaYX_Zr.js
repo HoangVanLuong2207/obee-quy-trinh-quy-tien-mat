@@ -1,0 +1,17 @@
+var e=`Báo cáo`,t=`Bảng chấm công tháng {month}`,n=`{count} người`,r=`Ngày được tính ăn trưa`,i={hint:`Rê chuột vào một ô để xem chi tiết của ngày đó.`,title:`Chú giải`},a={amount:`{kind}: {hours} giờ`,none:`Chưa có giờ làm`,worked:`Giờ làm`,overtime:`Làm thêm: {parts} = {converted} giờ quy đổi`,overtimePart:`{hours} giờ × {rate}% ({type})`},o=`Đã nghỉ việc`,s=`Báo cáo chấm công tháng {month}`,c={month:`Tháng`,department:`Phòng ban`,allDepartments:`Tất cả phòng ban`,people:`Nhân viên`,everyone:`Mọi người cần chấm công`,everyoneHint:`Để trống để lấy mọi người cần chấm công (thuộc các phòng ban đã chọn và phòng ban con, nếu có chọn), cả người đã nghỉ việc nhưng có chấm công, nghỉ phép hoặc công tác trong tháng. File Excel xuất đúng những người trong bảng, theo thứ tự đang hiển thị.`},l={number:`TT`,name:`Họ và tên`,code:`Mã NV`,lunch_days:`Số ngày ăn trưa chế độ`},u={work:`Chấm công`,business_trip:`Công tác`,annual_leave:`Nghỉ phép tiêu chuẩn`,special_leave:`Nghỉ phép đặc biệt`,unpaid_leave:`Nghỉ phép không lương`,overtime:`Làm thêm giờ`,payable:`Tính lương`,working:`Ngày làm việc`},d={hours:`Số giờ`,days:`Số ngày`,required:`Quy định`,actual:`Thực tế`,ratio:`Tỉ lệ`,converted:`Quy đổi`},f={label:`Đơn vị hiển thị`,hours:`Giờ`,days:`Ngày`,both:`Cả hai`},p={work_hours:`Tính theo khối 30 phút`,work_days:`Số giờ chấm công ÷ 8`,business_trip_days:`Số giờ công tác ÷ 8`,business_trip_hours:`Số giờ của các ca
+mà đơn công tác đã duyệt phủ`,annual_leave_days:`Số giờ nghỉ phép tiêu chuẩn ÷ 8`,annual_leave_hours:`Số giờ của các ca
+mà đơn nghỉ phép tiêu chuẩn đã duyệt phủ`,special_leave_days:`Số giờ nghỉ phép đặc biệt ÷ 8`,special_leave_hours:`Số giờ của các ca
+mà đơn nghỉ phép đặc biệt đã duyệt phủ`,unpaid_leave_days:`Số giờ nghỉ phép không lương ÷ 8`,unpaid_leave_hours:`Số giờ của các ca
+mà đơn nghỉ phép không lương đã duyệt phủ`,payable_hours:`Số giờ chấm công
++ công tác
++ nghỉ phép tiêu chuẩn
++ nghỉ phép đặc biệt
++ giờ làm thêm quy đổi`,overtime_hours:`Giờ làm thêm đã duyệt, làm sau khi hết ca,
+tính theo khối 30 phút`,overtime_payable_hours:`Tổng giờ làm thêm mỗi ngày
+× hệ số ngoài ca của loại ngày đó
+(Hệ số công & ngày nghỉ)`,payable_days:`Số giờ tính lương ÷ 8`,required_days:`Số giờ được phân ca ÷ 8`,working_days:`Số ngày chấm công
++ Số ngày công tác
++ Số ngày nghỉ phép tiêu chuẩn
++ Số ngày nghỉ phép đặc biệt`,working_ratio:`Số ngày làm việc
+÷ Số ngày làm việc quy định`,lunch_days:`Số ngày có chấm công
+cả buổi sáng và buổi chiều`},m={mon:`T2`,tue:`T3`,wed:`T4`,thu:`T5`,fri:`T6`,sat:`T7`,sun:`CN`},h={title:`Không có ai trong bảng tháng này`,hint:`Chọn tháng khác, hoặc chọn nhân viên trong bộ lọc.`},g={loadFailed:`Không tải được báo cáo chấm công.`,exportFailed:`Không xuất được file Excel.`,tooManyPeople:`Chọn tối đa {max} người. Để trống để lấy mọi người cần chấm công.`},_=`Chấm công`,v=`Loại báo cáo`,y={routeTitle:e,title:t,peopleCount:n,lunchDay:r,legend:i,dayTip:a,leftCompany:o,export:`Xuất Excel`,fileName:s,filters:c,columns:l,groups:u,units:d,unitMode:f,formulas:p,weekdays:m,empty:h,messages:g,tab:_,viewSwitch:v};export{l as columns,a as dayTip,y as default,h as empty,s as fileName,c as filters,p as formulas,u as groups,o as leftCompany,i as legend,r as lunchDay,g as messages,n as peopleCount,e as routeTitle,_ as tab,t as title,f as unitMode,d as units,v as viewSwitch,m as weekdays};

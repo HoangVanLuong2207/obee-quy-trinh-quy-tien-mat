@@ -1,0 +1,1 @@
+var e=`AI assistant`,t=`MCP`,n=`Shared conversation`,r={assistant:e,routeTitle:`MCP`,sharedConversation:n};export{e as assistant,r as default,t as routeTitle,n as sharedConversation};

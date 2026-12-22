@@ -1,0 +1,1 @@
+var e=`System`,t={routeTitle:e};export{t as default,e as routeTitle};

@@ -1,0 +1,1 @@
+var e=`Custom color`,t={custom:e};export{e as custom,t as default};

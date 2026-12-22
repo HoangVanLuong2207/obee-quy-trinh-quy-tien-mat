@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-DUjHZjTj.js";import{G as t,b as n}from"./vue.runtime.esm-bundler-RLGo_TSr.js";import{t as r}from"./_plugin-vue_export-helper-BDNMzG2s.js";var i={};function a(e,r){return t(),n(`div`)}var o=r(i,[[`render`,a],[`__file`,`F:/obee/web/packages/effects/layouts/src/iframe/iframe-view.vue`]]),s=e({IFrameView:()=>o});export{s as t};

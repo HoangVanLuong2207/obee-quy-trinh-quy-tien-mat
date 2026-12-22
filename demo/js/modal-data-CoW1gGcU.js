@@ -1,0 +1,1 @@
+function e(e){let t=e.getData();if(t===void 0)throw Error(`The modal was opened without its data.`);return t}export{e as t};

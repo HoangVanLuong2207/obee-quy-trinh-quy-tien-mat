@@ -1,0 +1,1 @@
+function e(e){return new Intl.NumberFormat(`en-US`,{maximumFractionDigits:2}).format(e)}export{e as t};

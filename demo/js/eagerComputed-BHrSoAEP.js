@@ -1,0 +1,1 @@
+import{Ct as e,at as t}from"./vue.runtime.esm-bundler-RLGo_TSr.js";function n(n){let r=e();return t(()=>{r.value=n()},{flush:`sync`}),r}export{n as t};
