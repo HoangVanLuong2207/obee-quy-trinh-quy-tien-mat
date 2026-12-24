@@ -1,0 +1,1 @@
+function e(e,t){return Object.fromEntries(Object.entries(t).filter(([t,n])=>e.steps.some(e=>e.key===t&&e.holders.some(({id:e})=>e===n))))}function t(e,t){return e.steps.filter(({holders:e,key:n})=>e.length>1&&t[n]===void 0).map(({name:e})=>e)}export{e as n,t};

@@ -1,1 +1,0 @@
-import{l as e}from"./request-ZCY2spl7.js";import"./api-Bk3unDdF.js";function t(t){if(!(t instanceof e))return{};let n={};for(let[e,r]of Object.entries(t.problem.errors)){let[t]=r;t!==void 0&&(n[e]=t)}return n}function n(e,t){var n,r;return(n=e[t])==null?(r=Object.entries(e).find(([e])=>e.startsWith(`${t}.`)))==null?void 0:r[1]:n}export{t as n,n as t};

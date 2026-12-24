@@ -6,7 +6,7 @@
 <title>Quy trình Quỹ tiền mặt</title>
 <meta name="claude:search" content="Sơ đồ làn bơi tương tác của phân hệ Quỹ tiền mặt: mỗi đối tượng (người đề nghị, các cấp duyệt, Kế toán trưởng, Thủ quỹ, Kế toán thanh toán, hệ thống) có một làn riêng. Ba quy trình: đề xuất thu chi, điều chỉnh quỹ, thiết lập. Bấm từng bước để mở bảng chi tiết gồm người làm, hệ thống tự làm gì, quy tắc, xử lý sự cố và ảnh màn hình. Giống flowchart swimlane có nhánh ngoại lệ khung đỏ nét đứt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef0f3,#111316);--paper:light-dark(#fff,#1b1e23);--ink:light-dark(#1b2027,#e7e9ec);--mute:light-dark(#5a6370,#9aa3ae);
@@ -102,6 +102,7 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 .n.dm.on{box-shadow:none}.n.dm.on polygon{stroke-width:3.5;fill:var(--bluebg)}
 .n.dm span{position:relative;font-size:12.5px;font-weight:600;line-height:1.25;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .n.dm i{margin:0}
+@media(max-width:700px){.lbar b{font-size:9px;line-height:1.2;overflow-wrap:anywhere}.lbar small{font-size:8px;line-height:1.2}.lbar div{padding-left:3px;padding-right:2px}}
 @media(prefers-reduced-motion:reduce){#pn,.n{transition:none}}
 </style>
 </head>
@@ -109,7 +110,7 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 <header>
 <div>
 <h1>Quỹ tiền mặt – Tổng quan và quy trình</h1>
-<p>Mỗi cột là một đối tượng, việc đi từ trên xuống; hình thoi là điểm rẽ nhánh theo điều kiện. Tiền chỉ đổi khi đủ hai xác nhận: Thủ quỹ và người đề nghị. Bấm vào một bước để xem chi tiết và màn hình.</p>
+<p>Mỗi cột là một đối tượng, việc đi từ trên xuống; hình thoi là điểm rẽ nhánh theo điều kiện. Tiền chỉ đổi khi đủ hai xác nhận: Thủ quỹ và người đề nghị. Bấm vào một bước để xem chi tiết và làm thử trên web O-Bee có chỉ dẫn từng thao tác.</p>
 </div>
 <div class="tools">
 <button id="fitb" type="button">Vừa màn hình</button>
@@ -119,7 +120,7 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="lbar" id="lbar"></div>
 <div class="flow" id="wrap"><div id="cv"></div></div>
-<footer>Nguồn: Đặc tả chức năng Quỹ tiền mặt (Web), bản 10/12/2026 – mã luồng QT-WEB-AF, QT-APP-AF, QT-SYS-AF. Ảnh màn hình lấy từ cùng tài liệu; bản demo là web O-Bee thật chạy với dữ liệu mẫu đã ghi sẵn.</footer>
+<footer>Nguồn: Đặc tả chức năng Quỹ tiền mặt (Web), bản 10/12/2026 – mã luồng QT-WEB-AF, QT-APP-AF, QT-SYS-AF – và hệ thống O-Bee ngày 24/12/2026. Bản demo là web O-Bee thật chạy với dữ liệu mẫu đã ghi sẵn; ảnh màn hình chụp từ bản demo này.</footer>
 
 <aside id="pn" aria-label="Chi tiết bước">
 <div class="pt"><span id="cnt"></span><span class="sp"></span><button id="prev" type="button">‹ Bước trước</button><button id="next" type="button">Bước sau ›</button><button id="close" type="button" aria-label="Đóng">✕</button></div>
@@ -128,6 +129,8 @@ footer{padding:0 max(3vw,16px) 28px;color:var(--mute);font-size:13px}
 </aside>
 <div id="lb" role="dialog" aria-label="Màn hình"><img id="lbi" alt=""><p id="lbc"></p><div><button id="lbp" type="button">‹ Ảnh trước</button><button id="lbn" type="button">Ảnh sau ›</button><button id="lbx" type="button">Đóng</button></div></div>
 
+<script src="man-hinh.js"></script>
+<script src="guide.js"></script>
 <script src="demo.js"></script>
 <script>
 {
@@ -137,7 +140,7 @@ const CAP={
 'af04-b':'Tab Lịch sử phê duyệt',
 'af05-a':'Hộp xác nhận Thu hồi đề xuất','af05-b':'Hộp xác nhận Hủy đề xuất, nhập lý do',
 'af06-a':'Chi tiết đề xuất có lý do yêu cầu chỉnh sửa','af06-b':'Sửa nội dung và khoản mục','af06-c':'Tab So sánh thay đổi',
-'af07-a':'Tạo đề xuất hoàn ứng','af08-a':'Danh sách đề xuất cần duyệt','af08-b':'Phạm vi Đã xử lý',
+'af07-a':'Tạo đề xuất hoàn ứng','af08-a':'Danh sách đề xuất cần duyệt',
 'af09-a':'Hộp Xử lý phê duyệt, tab Khoản mục','af09-b':'Tab Quyết định của bạn, nhập ý kiến','af09-c':'Xác nhận Duyệt hồ sơ','af09-d':'Nhập lý do Yêu cầu chỉnh sửa','af09-e':'Xác nhận Yêu cầu chỉnh sửa',
 'af10-a':'Danh sách nguồn tiền kèm số dư','af10-b':'Đã chọn nguồn cho mọi khoản, Duyệt hồ sơ',
 'af11-a':'Danh sách bút toán thu chi','af12-a':'Tích khoản đã thực hiện','af12-b':'Nhập số tiền, phương thức, ngày giao dịch, file xác minh',
@@ -145,8 +148,8 @@ const CAP={
 'af15-a':'Danh sách điều chỉnh quỹ với các tab','af15-b':'Biểu mẫu Tạo điều chỉnh quỹ','af16-a':'Hộp Phê duyệt điều chỉnh quỹ','af16-b':'Điều chỉnh đang chờ điều chuyển',
 'af17-a':'Số dư hiện tại và dự kiến sau chuyển','af17-b':'Nhập ngày, lý do lệch, file xác minh','af17-c':'Điều chỉnh đã hoàn thành','af17-d':'Tab Điều chuyển',
 'af18-a':'Tổng hợp quỹ','af18-b':'Xếp hạng khoản mục','af18-c':'Ma trận chi tiết 12 tháng','af18-d':'Sổ chi tiết khoản Thu - Chi','af18-e':'Sổ quỹ tiền mặt',
-'af19-a':'Menu Danh mục và Thiết lập','af19-b':'Danh sách khoản thu / chi','af19-c':'Thêm khoản thu / chi','af20-a':'Danh sách nguồn tiền quỹ','af20-b':'Thêm nguồn tiền quỹ',
-'af21-a':'Danh sách loại tiền tệ','af22-a':'Tuyến phê duyệt: các cấp duyệt và bộ phận áp dụng','af23-a':'Bắt buộc chứng từ và Khóa kỳ'};
+'af19-a':'Menu Danh mục và Thiết lập','af19-b':'Danh sách khoản thu / chi','af19-c':'Thêm khoản thu / chi','af19-d':'Danh sách danh mục thu chi','af20-a':'Danh sách nguồn tiền quỹ','af20-b':'Thêm nguồn tiền quỹ',
+'af21-a':'Danh sách loại tiền tệ','af22-a':'Tuyến đề xuất: các cấp duyệt, mẫu in và đơn vị áp dụng','af22-b':'Tuyến Điều chỉnh quỹ','in-a':'Giấy đề nghị thanh toán in từ đề xuất','in-b':'Phiếu chi in từ bút toán','af23-a':'Bắt buộc chứng từ và Khóa kỳ'};
 const TWOFA='Nhập mã 6 số của ứng dụng xác thực cho mỗi quyết định (S2).';
 
 /* Ba quy trình. Làn dọc theo đối tượng, thời gian chạy từ trên xuống.
@@ -160,7 +163,7 @@ const P=[
  ['ce','CEO','Cấp duyệt cuối'],
  ['ht','Hệ thống','Tự động'],
  ['tq','Thủ quỹ','Chi, thu tiền thật']],
- pos:{'1':['nd',0],'E1':['nd',1],'2':['bp',1,'Trưởng BP duyệt?'],'S1':['ht',0],'S2':['ht',1],'E2':['nd',2],'3':['kt',2,'Duyệt và chọn nguồn?'],
+ pos:{'1':['nd',0],'E1':['nd',1],'2':['bp',1,'Trưởng BP duyệt?'],'S1':['ht',0],'S2':['ht',1],'S3':['tq',7],'E2':['nd',2],'3':['kt',2,'Duyệt và chọn nguồn?'],
   '4':['cf',3,'CFO duyệt?'],'5':['ce',4,'CEO duyệt?'],'E3':['ht',4],'E4':['ce',6],
   '6':['ht',7],'7':['tq',8],'E6':['ht',9],'8':['nd',11],'E5':['tq',11],'9':['ht',12],'10':['nd',13]},
  g:[['G6','ht',6,'Nguồn đủ số dư?'],['G7','tq',9,'Dữ liệu hợp lệ?'],['G8','tq',10,'Người đề nghị còn làm việc?'],['G10','ht',13,'Là tạm ứng?']],
@@ -193,7 +196,7 @@ const P=[
  ['D2','E9','r','l','Từ chối','r',{x:1192,lf:1}],['D3','E9','r','l','Từ chối','r',{x:1192,lf:1}],['D4','E9','r','l','Từ chối','r'],
  ['D5','GD5','b','t'],['GD5','D6','r','t','Đã chuyển'],['GD5','E7','b','t','Không','r']]},
 {id:'tl',name:'Thiết lập và theo dõi',rows:4,lanes:[
- ['cc','Chủ công ty','Cấu hình tuyến'],
+ ['cc','CEO (chủ công ty)','Cấu hình tuyến'],
  ['kt','Kế toán trưởng','Danh mục, khóa kỳ'],
  ['bc','Người xem báo cáo','Được cấp quyền']],
  pos:{'C1':['kt',0],'C2':['cc',1],'C3':['kt',2],'C4':['bc',3]},g:[],end:[],
@@ -202,24 +205,24 @@ const P=[
 
 const N=[
 {id:'1',p:'dx',l:'nd',c:0,t:'Lập đề xuất, gửi phê duyệt',who:'Người đề nghị (mọi nhân viên)',st:'Chờ duyệt',af:'QT-WEB-AF-002, 003',img:['af03-a','af03-b','af03-c','af02-a'],
-sum:'Chọn loại đề xuất (Tạm ứng, Thanh toán khoản chi, Thu tiền), nhập nội dung và các khoản mục, tự chọn người duyệt cho từng cấp, rồi Lưu nháp hoặc Gửi phê duyệt.',
+sum:'Chọn loại đề xuất (Tạm ứng, Thanh toán khoản chi, Thu tiền), nhập nội dung và các khoản mục, chọn người duyệt cho cấp cần chọn, rồi Lưu nháp hoặc Gửi phê duyệt.',
 why:'Mọi khoản thu, chi đều bắt đầu từ một đề xuất. Không có khoản nào đi ngoài luồng.',
-auto:['Sinh mã đề xuất dạng DX + 2 số năm + 5 số, ví dụ DX2600051.','Tự tính tổng tiền từ các dòng.','Khi gửi, kiểm tra đã có người duyệt cho đủ bốn cấp và người được chọn còn làm việc.','Ghi lại người duyệt của từng cấp, rồi báo người duyệt cấp đầu.'],
-hum:['Chọn người phê duyệt cho từng cấp Trưởng BP → Kế toán trưởng → CFO → CEO: mỗi cấp một nhân sự đang làm việc. Hệ thống không tự gán người duyệt.','Chọn loại tiền: một đề xuất một loại tiền, không quy đổi.','Mỗi dòng: khoản thu / chi, lý do (tối đa 500 ký tự), ngày mong muốn, số tiền lớn hơn 0.','Tối đa 100 dòng; đính chứng từ khi Cài đặt quỹ bật bắt buộc cho loại đề xuất đó.'],
+auto:['Sinh mã đề xuất dạng DX + 2 số năm + 5 số, ví dụ DX2600051.','Tự tính tổng tiền từ các dòng.','Hiện sẵn bốn cấp duyệt: Trưởng bộ phận → Kế toán trưởng → CFO → CEO. Cấp chỉ có một người giữ thì điền sẵn tên người đó.','Khi gửi, kiểm tra đủ người duyệt cho bốn cấp và người duyệt còn làm việc.','Ghi lại người duyệt của từng cấp, rồi báo người duyệt cấp đầu.'],
+hum:['Chọn người duyệt ở mục Tuyến phê duyệt: cấp có nhiều người cùng giữ vai trò (Trưởng bộ phận, CEO) thì chọn một người trong danh sách.','Chọn loại tiền: một đề xuất một loại tiền, không quy đổi.','Mỗi dòng: danh mục thu chi rồi khoản mục trong danh mục đó, lý do (tối đa 500 ký tự), ngày mong muốn, số tiền lớn hơn 0.','Ô có dấu * là bắt buộc. Tối đa 100 dòng; đính chứng từ khi Cài đặt quỹ bật bắt buộc cho loại đề xuất đó.'],
 after:['Đề xuất ở Chờ duyệt; danh sách cho biết đang chờ ai, ví dụ "Chờ Trưởng BP".','Người duyệt cấp đầu nhận thông báo "… cần bạn duyệt."'],
-rules:['Người đề nghị không chọn nguồn tiền; Kế toán trưởng chọn ở bước 3.','Lưu nháp không kiểm tra đủ trường. Nháp sửa được, hủy được, người khác không thấy.','Không bỏ cấp nào: người đề nghị tự chọn mình ở cấp nào thì tự duyệt cấp đó theo thứ tự.','Lập, sửa, thu hồi, hủy đề xuất chỉ làm trên web, chưa có trên app.'],
-iss:'Không gửi được khi còn cấp chưa chọn người hoặc người đã chọn đã nghỉ việc. Hệ thống nêu tên cấp; người đề nghị chọn lại người cho cấp đó.'},
+rules:['Người đề nghị không chọn nguồn tiền; Kế toán trưởng chọn ở bước 3.','Lưu nháp không kiểm tra đủ trường. Nháp sửa được, hủy được, người khác không thấy.','Chỉ chọn được người đang giữ vai trò của cấp đó. Chỉ người được chọn thấy và ký đề xuất ở cấp đó.','Không bỏ cấp nào: người đề nghị là người duyệt của cấp nào thì tự duyệt cấp đó theo thứ tự.','Bấm Gửi phê duyệt ngay ở danh sách: nếu còn cấp phải chọn người, hệ thống mở biểu mẫu để chọn.','Lập, sửa, gửi và gửi lại làm được trên web và app. Thu hồi và hủy chỉ làm trên web.'],
+iss:'"Chọn người duyệt cho cấp: …": chọn người cho cấp được nêu tên. "Chưa có ai giữ vai trò …" hoặc "Người duyệt đã nghỉ việc. Báo quản trị sửa tuyến.": báo CEO sửa ở Tuyến phê duyệt (C2).'},
 {id:'E1',p:'dx',l:'nd',c:1,k:'e',t:'Thu hồi hoặc hủy đề xuất',who:'Người đề nghị',st:'Nháp / Đã hủy',af:'QT-WEB-AF-005',img:['af05-a','af05-b'],
 sum:'Khi chưa cấp nào duyệt, người đề nghị rút đề xuất về Nháp để sửa, hoặc hủy hẳn kèm lý do.',
 why:'Cho người đề nghị sửa sai trước khi có ai ký.',
 auto:['Thu hồi: về Nháp, không gửi thông báo cho người duyệt.','Hủy: báo người duyệt đang đến lượt "Đã bị hủy".'],
 hum:['Hủy phải nhập lý do; lý do hiện lại ở chi tiết đề xuất.'],
 after:['Thu hồi: sửa và gửi lại như bước 1. Hủy: kết thúc, không mở lại.'],
-rules:['Nút Thu hồi và Hủy mờ khi đã có cấp duyệt. Đã có cấp duyệt thì không ai hủy được, kể cả người duyệt.']},
-{id:'2',p:'dx',l:'bp',c:1,t:'Duyệt đề xuất',who:'Trưởng bộ phận',st:'Chờ Kế toán trưởng',af:'QT-WEB-AF-008, 009',img:['af08-a','af09-a','af09-b','af09-c','af04-b','af08-b'],
+rules:['Chỉ làm trên web.','Nút Thu hồi và Hủy mờ khi đã có cấp duyệt. Đã có cấp duyệt thì không ai hủy được, kể cả người duyệt.']},
+{id:'2',p:'dx',l:'bp',c:1,t:'Duyệt đề xuất',who:'Trưởng bộ phận',st:'Chờ Kế toán trưởng',af:'QT-WEB-AF-008, 009',img:['af08-a','af09-a','af09-b','af09-c','af04-b'],
 sum:'Người duyệt mở Phê duyệt đề xuất, phạm vi Chờ tôi duyệt, xem khoản mục và chọn một trong ba: Duyệt hồ sơ, Yêu cầu chỉnh sửa, Từ chối.',
 why:'Trưởng bộ phận xác nhận khoản thu chi là cần cho bộ phận trước khi sang kế toán.',
-auto:['Chỉ người đang đến lượt thấy đề xuất ở Chờ tôi duyệt và có nút Xử lý phê duyệt.','Chỉ người được người đề nghị chọn cho cấp này thấy đề xuất và nhận thông báo.','Ghi chữ ký của lượt duyệt: người, cấp, thời điểm, ý kiến.','Chuyển lượt và báo cấp sau.'],
+auto:['Chỉ người đang đến lượt thấy đề xuất ở Chờ tôi duyệt và có nút Xử lý phê duyệt.','Cấp có nhiều người giữ vai trò: chỉ người được người đề nghị chọn thấy đề xuất và nhận thông báo.','Ghi chữ ký của lượt duyệt: người, cấp, thời điểm, ý kiến.','Chuyển lượt và báo cấp sau.'],
 hum:['Đọc tab Khoản mục và Lịch sử phê duyệt.','Ý kiến không bắt buộc khi duyệt; bắt buộc khi trả về hoặc từ chối (tối đa 1000 ký tự).',TWOFA],
 after:['Đề xuất sang cấp sau.','Từ lúc có cấp duyệt, người đề nghị không thu hồi, không hủy được nữa.'],
 rules:['Duyệt cả đề xuất, không duyệt từng khoản. Muốn bỏ khoản thì Yêu cầu chỉnh sửa.','Người duyệt không hủy hộ; muốn dừng thì Từ chối.','Duyệt được trên web và app O-Bee.'],
@@ -228,9 +231,9 @@ iss:'Bấm hai lần, hoặc đề xuất vừa bị thu hồi / hủy khi đang
 sum:'Người duyệt ở bất kỳ cấp nào trả về kèm lý do. Người đề nghị sửa rồi bấm Gửi lại phê duyệt; đề xuất duyệt lại từ cấp đầu.',
 why:'Bỏ bớt khoản hoặc sửa số tiền mà không phải từ chối cả đề xuất.',
 auto:['Xóa nguồn tiền đã chọn và các cấp chưa duyệt.','Lưu bản lúc bị trả về để tab So sánh thay đổi hiện bản gốc và bản mới.','Báo người đề nghị "Bị trả về" kèm lý do. Vòng cũ giữ làm lịch sử.'],
-hum:['Người duyệt: nhập lý do (bắt buộc) và mã 6 số.','Người đề nghị: sửa trên web, xem So sánh thay đổi, gửi lại.'],
+hum:['Người duyệt: nhập lý do (bắt buộc) và mã 6 số.','Người đề nghị: sửa, chọn lại người duyệt cho cấp cần chọn, rồi gửi lại. Trên web xem được So sánh thay đổi.'],
 after:['Gửi lại tạo vòng duyệt mới, bắt đầu từ cấp đầu tiên.'],
-rules:['Người đề nghị có thể hủy đề xuất đang ở trạng thái này, phải ghi lý do.']},
+rules:['Lần gửi trước chọn ai thì lần này vẫn phải chọn lại.','Người đề nghị có thể hủy đề xuất đang ở trạng thái này, phải ghi lý do.']},
 {id:'3',p:'dx',l:'kt',c:2,t:'Duyệt và chọn nguồn tiền',who:'Kế toán trưởng (cấp Chọn nguồn tiền)',st:'Chờ CFO',af:'QT-WEB-AF-010',img:['af10-a','af10-b'],
 sum:'Kế toán trưởng chọn cho từng khoản lấy tiền từ két hay tài khoản nào, rồi duyệt. Duyệt ở cấp này là xác nhận kế hoạch dòng tiền.',
 why:'Người đề nghị không biết tiền nằm ở đâu; Kế toán trưởng là người giữ kế hoạch dòng tiền.',
@@ -245,7 +248,7 @@ why:'Tuyến đề xuất thu chi đi đủ bốn cấp: Trưởng BP → Kế t
 auto:['Ghi chữ ký, chuyển lượt CEO và gửi thông báo.'],
 hum:['Xem nguồn đã chọn (không có ô chọn ở cấp này).',TWOFA],
 after:['Đề xuất sang CEO.'],
-rules:['Không bỏ cấp nào, kể cả khi người đề nghị tự chọn mình ở một cấp.','Người duyệt của từng cấp cố định theo lựa chọn lúc gửi; cấp đã duyệt giữ người đã ký.']},
+rules:['Không bỏ cấp nào, kể cả khi người đề nghị là người duyệt của một cấp.','CEO đổi người ở Tuyến phê duyệt thì cấp chưa duyệt chuyển sang người mới; cấp đã duyệt giữ người đã ký. Người do người đề nghị chọn được giữ khi còn giữ vai trò đó.']},
 {id:'E3',p:'dx',l:'ht',k:'e',t:'Ghi nhận từ chối',who:'Hệ thống (sau khi người duyệt bấm Từ chối)',st:'Từ chối – kết thúc',af:'QT-WEB-AF-009',img:['af09-b'],
 sum:'Người duyệt ở bất kỳ cấp nào bấm Từ chối kèm lý do. Hệ thống chuyển đề xuất sang Từ chối và kết thúc, không mở lại.',
 why:'Đây là cách duy nhất để người duyệt dừng một đề xuất, vì người duyệt không hủy hộ.',
@@ -271,6 +274,12 @@ why:'Lớp bảo vệ thứ hai ngoài mật khẩu cho các quyết định v�
 auto:['Mỗi mã chỉ dùng một lần; mã sai hoặc đã dùng báo "Mã xác thực không đúng hoặc đã được dùng."'],
 hum:['Người duyệt bật một lần ở Hồ sơ cá nhân (web) hoặc Danh mục → Xác thực hai lớp (app): nhập mật khẩu, quét mã QR, nhập mã, lưu 8 mã khôi phục.'],
 after:[],rules:['Chưa bật thì không ra quyết định được: web hiện "Cần bật xác thực hai lớp" và nút Mở hồ sơ; app hiện Thiết lập ngay / Để sau.','Thủ quỹ và người đề nghị xác nhận thu chi không cần mã.','Mã khôi phục chỉ hiện một lần; tạo mã mới thì mã cũ ngừng hoạt động.']},
+{id:'S3',p:'dx',l:'tq',c:7,k:'p',t:'In phiếu theo mẫu công ty',who:'Người xem được đề xuất hoặc phiếu',st:'Bản in',af:'In phiếu',img:['in-a','in-b'],
+sum:'Bấm hình máy in In phiếu ở dòng đề xuất hoặc dòng bút toán. Hệ thống điền dữ liệu vào mẫu Excel của công ty và mở hộp in của trình duyệt.',
+why:'Có chứng từ giấy đúng mẫu để ký và lưu hồ sơ.',
+auto:['Đề xuất: Giấy đề nghị tạm ứng, Giấy thanh toán tạm ứng (hoàn ứng) hoặc Giấy đề nghị thanh toán, theo loại đề xuất.','Bút toán: Phiếu thu hoặc Phiếu chi.','In tên người đã duyệt vào ô ký có trong mẫu; cấp chưa duyệt để trống.'],
+hum:['Chọn máy in hoặc lưu PDF ở hộp in của trình duyệt.'],
+after:[],rules:['Đề xuất Thu tiền không có nút In phiếu; in Phiếu thu ở Bút toán Thu - Chi.','Đề xuất đang ở Yêu cầu chỉnh sửa hoặc đã thu hồi thì bản in không có tên người duyệt.','Mẫu in thay được theo từng tuyến phê duyệt (C2).']},
 {id:'E4',p:'dx',l:'ht',c:4,k:'e',t:'Chặn: nguồn không đủ số dư',who:'Hệ thống chặn ở cấp cuối',st:'Giữ ở cấp cuối',af:'BR-QT-WEB-AF009-04',img:[],
 sum:'Cấp cuối duyệt mà một nguồn không đủ số dư cho tổng chi: hệ thống chặn, báo tên nguồn, đề xuất giữ nguyên ở cấp cuối.',
 why:'Không tạo phiếu chi cho số tiền mà nguồn không có.',
@@ -329,9 +338,9 @@ iss:'Thông báo lỗi: "Chọn tạm ứng gốc cần hoàn", "Nhập tiền t
 sum:'Lập đề xuất chuyển tiền từ nguồn này sang nguồn khác cùng loại tiền. Tổng quỹ không đổi.',
 why:'Bổ sung tiền mặt cho két, hoặc chuyển tiền giữa két và tài khoản ngân hàng, có duyệt và có dấu vết.',
 auto:['Sinh mã DC…; hiện số dư nguồn đi.','Nguồn nhận không liệt kê nguồn đã chọn làm nguồn đi và nguồn ngừng sử dụng.','Báo Kế toán trưởng "… cần bạn duyệt."'],
-hum:['Chọn nguồn chuyển, nguồn nhận, số tiền, thời gian mong muốn, lý do; đính chứng từ khi Cài đặt quỹ bật bắt buộc.'],
+hum:['Chọn nguồn chuyển, nguồn nhận, số tiền, thời gian mong muốn, lý do; đính chứng từ khi Cài đặt quỹ bật bắt buộc.','Tuyến phê duyệt hiện sẵn Kế toán trưởng → CFO → CEO. Cấp có nhiều người giữ vai trò thì chọn một người.'],
 after:['Điều chỉnh ở Chờ duyệt.'],
-rules:['Số tiền vượt số dư nguồn đi: lưu nháp chỉ cảnh báo; khi gửi và ở mỗi lượt duyệt thì chặn.','Không có Thu hồi; người tạo hủy được khi chưa cấp nào duyệt.','Điều chỉnh quỹ không tính vào Tổng thu và Tổng chi của báo cáo.']},
+rules:['Số tiền vượt số dư nguồn đi: lưu nháp chỉ cảnh báo; khi gửi và ở mỗi lượt duyệt thì chặn.','Khi chưa cấp nào duyệt, người tạo thu hồi về Nháp hoặc hủy được.','Điều chỉnh quỹ không tính vào Tổng thu và Tổng chi của báo cáo.']},
 {id:'D2',p:'dc',l:'kt',c:1,t:'Duyệt điều chỉnh (cấp 1)',who:'Kế toán trưởng',st:'Chờ CFO',af:'QT-WEB-AF-016, QT-APP-AF-006',img:['af16-a'],
 sum:'Kế toán trưởng xem số dư hai nguồn và chọn Duyệt, Yêu cầu chỉnh sửa hoặc Từ chối.',
 why:'Chuyển tiền giữa các nguồn cần cùng mức kiểm soát như chi tiền.',
@@ -347,7 +356,7 @@ auto:['Kiểm tra lại số dư nguồn đi; ghi chữ ký, báo CEO.'],hum:[TW
 sum:'Người duyệt ở bất kỳ cấp nào trả về kèm lý do. Người tạo sửa rồi gửi lại.',
 why:'Cho phép sửa điều chỉnh mà không phải lập lại.',
 auto:['Báo người tạo "Bị trả về" kèm lý do; vòng duyệt ghi theo "Vòng n".'],
-hum:['Người duyệt: lý do bắt buộc và mã 6 số.','Người tạo: sửa ở trạng thái Yêu cầu chỉnh sửa rồi gửi lại.'],
+hum:['Người duyệt: lý do bắt buộc và mã 6 số.','Người tạo: sửa ở trạng thái Yêu cầu chỉnh sửa, chọn lại người duyệt cho cấp cần chọn rồi gửi lại.'],
 after:['Gửi lại thì duyệt lại từ Kế toán trưởng.'],rules:['Chỉ sửa được ở Nháp và Yêu cầu chỉnh sửa.']},
 {id:'E9',p:'dc',l:'ht',k:'e',t:'Ghi nhận từ chối',who:'Hệ thống (sau khi người duyệt bấm Từ chối)',st:'Từ chối – kết thúc',af:'QT-WEB-AF-016',img:[],
 sum:'Người duyệt ở bất kỳ cấp nào bấm Từ chối kèm lý do. Hệ thống chuyển điều chỉnh sang Từ chối và kết thúc. Sổ quỹ không đổi.',
@@ -375,18 +384,18 @@ sum:'Ghi hai dòng sổ cùng lúc theo ngày điều chuyển thực tế: ngu�
 why:'Số dư từng nguồn khớp với tiền thật; tổng quỹ không đổi.',
 auto:['Báo người tạo "Đã hoàn thành".','Sổ quỹ của từng nguồn có dòng điều chuyển; Tổng hợp quỹ không tính vào Tổng thu, Tổng chi.'],hum:[],after:[],rules:['Dòng sổ chỉ thêm, không sửa, không xóa.']},
 
-{id:'C1',p:'tl',l:'kt',c:0,k:'s',t:'Khai báo danh mục quỹ',who:'Kế toán trưởng',st:'Trước khi dùng',af:'QT-WEB-AF-019, 020, 021',img:['af19-a','af19-b','af19-c','af20-a','af20-b','af21-a'],
-sum:'Khai báo khoản thu / khoản chi, nguồn tiền (két, tài khoản ngân hàng) với tồn ban đầu, và loại tiền tệ.',
+{id:'C1',p:'tl',l:'kt',c:0,k:'s',t:'Khai báo danh mục quỹ',who:'Kế toán trưởng',st:'Trước khi dùng',af:'QT-WEB-AF-019, 020, 021',img:['af19-a','af19-d','af19-b','af19-c','af20-a','af20-b','af21-a'],
+sum:'Khai báo danh mục thu chi, khoản thu / khoản chi trong từng danh mục, nguồn tiền (két, tài khoản ngân hàng) với tồn ban đầu, và loại tiền tệ.',
 why:'Đề xuất chỉ chọn được khoản mục và nguồn tiền đã có trong danh mục.',
 auto:['Số dư nguồn chỉ do hệ thống đổi khi ghi sổ quỹ.'],
-hum:['Khoản mục: loại, mã (chữ in hoa, số, gạch ngang), nhóm, tên.','Nguồn tiền: mã (ví dụ QTM-HQ, NH-VCB), loại tiền, loại nguồn, công ty sở hữu, tồn ban đầu, định mức, trạng thái.','Loại tiền: mã ISO, số chữ số thập phân (VND 0, USD 2); đúng một tiền tệ mặc định.'],
-after:[],rules:['Không xóa khoản mục, chỉ Ngừng sử dụng.','Tồn ban đầu không sửa sau khi tạo; định mức chỉ để tham khảo, không chặn chi.','Ngừng nguồn tiền chỉ khi số dư bằng 0 và không còn giao dịch đang chờ. Tạm khóa: không chọn cho đề xuất mới, khoản đã gán vẫn xác nhận được.']},
-{id:'C2',p:'tl',l:'cc',c:1,k:'s',t:'Cấu hình tuyến phê duyệt',who:'Chủ công ty',st:'Trước khi dùng',af:'QT-WEB-AF-022',img:['af22-a'],
-sum:'Chọn người hoặc vai trò duyệt cho từng cấp của tuyến Điều chỉnh quỹ.',
-why:'Điều chỉnh quỹ đi đúng tuyến và đúng người.',
-auto:['Đổi người hoặc vai trò của một cấp: chứng từ đang chạy chưa tới cấp đó chuyển sang người mới, người mới nhận thông báo nếu đang đến lượt.'],
-hum:['Điều chỉnh quỹ: Kế toán trưởng → CFO → CEO.','Đề xuất thu chi không dùng tuyến cấu hình: người đề nghị tự chọn người duyệt từng cấp khi lập (bước 1).'],
-after:[],rules:['Chỉ chủ công ty cấu hình được tuyến.','Vai trò đang được dùng ở tuyến hoặc đang có chứng từ chờ thì không xóa được.']},
+hum:['Danh mục thu chi: loại, mã (ví dụ CP-VH), tên. Đây là ô chọn đầu tiên ở mỗi dòng đề xuất.','Khoản mục: loại, mã (chữ in hoa, số, gạch ngang), danh mục, tên.','Nguồn tiền: mã (ví dụ QTM-HQ, NH-VCB), loại tiền, loại nguồn, công ty sở hữu, tồn ban đầu, định mức, trạng thái.','Loại tiền: mã ISO, số chữ số thập phân (VND 0, USD 2); đúng một tiền tệ mặc định.'],
+after:[],rules:['Không xóa khoản mục, chỉ Ngừng sử dụng. Ngừng một danh mục thì các khoản mục trong đó cũng không chọn được cho đề xuất mới.','Tồn ban đầu không sửa sau khi tạo; định mức chỉ để tham khảo, không chặn chi.','Ngừng nguồn tiền chỉ khi số dư bằng 0 và không còn giao dịch đang chờ. Tạm khóa: không chọn cho đề xuất mới, khoản đã gán vẫn xác nhận được.']},
+{id:'C2',p:'tl',l:'cc',c:1,k:'s',t:'Cấu hình tuyến phê duyệt, mẫu in',who:'CEO (chủ công ty)',st:'Trước khi dùng',af:'QT-WEB-AF-022',img:['af22-a','af22-b'],
+sum:'Đặt các cấp duyệt cho Đề xuất thu chi và Điều chỉnh quỹ: mỗi cấp do một người hoặc một vai trò duyệt. Tuyến đề xuất còn có mẫu in phiếu.',
+why:'Chứng từ đi đúng cấp, đúng người; biểu mẫu của người đề nghị hiện sẵn các cấp này.',
+auto:['Đổi người hoặc vai trò của một cấp: chứng từ đang chạy chưa qua cấp đó chuyển sang người mới, người mới nhận thông báo nếu đang đến lượt.','Người do người đề nghị chọn được giữ khi còn giữ vai trò của cấp đó.'],
+hum:['Đề xuất thu chi (Nhánh CFO, tuyến mặc định): Trưởng bộ phận → Kế toán trưởng → CFO → CEO.','Điều chỉnh quỹ: Kế toán trưởng → CFO → CEO.','Mỗi cấp chọn Người hoặc Vai trò. Vai trò có nhiều người giữ thì người lập chọn một người khi gửi.','Áp dụng cho: tích đơn vị dùng tuyến này; đơn vị không gán tuyến nào dùng tuyến mặc định.','Mẫu in phiếu: tải mẫu về, sửa trong Excel, giữ các mã {{…}}, rồi tải lên nếu tuyến cần mẫu riêng.'],
+after:[],rules:['Chỉ chủ công ty cấu hình được tuyến.','Tuyến đề xuất có đúng một cấp chọn nguồn tiền; tuyến Điều chỉnh quỹ không có.','Vai trò đang được dùng ở tuyến hoặc đang có chứng từ chờ thì không xóa được.']},
 {id:'C3',p:'tl',l:'kt',c:2,k:'s',t:'Cài đặt quỹ và khóa kỳ',who:'Kế toán trưởng',st:'Cuối tháng',af:'QT-WEB-AF-023',img:['af23-a'],
 sum:'Bật bắt buộc chứng từ theo loại đề xuất; khóa sổ theo tháng.',
 why:'Chốt số liệu tháng đã xong để không ai ghi thêm giao dịch vào đó.',
@@ -402,19 +411,27 @@ auto:['Mọi báo cáo đọc từ sổ quỹ, theo ngày giao dịch thực t�
 hum:['Chọn kỳ, loại khoản mục, năm hoặc nguồn tiền.'],
 after:[],rules:['Tổng hợp quỹ không tính điều chỉnh quỹ vào Tổng thu, Tổng chi; Sổ quỹ một nguồn có tính.','Mục Báo cáo & Theo dõi chỉ hiện với người được cấp quyền xem báo cáo.']}
 ];
-const ORDER=['1','2','3','4','5','6','7','8','9','10','E1','E2','E3','E4','E5','E6','S1','S2','D1','D2','D3','D4','D5','D6','E8','E9','E7','C1','C2','C3','C4'];
+const ORDER=['1','2','3','4','5','6','7','8','9','10','E1','E2','E3','E4','E5','E6','S1','S2','S3','D1','D2','D3','D4','D5','D6','E8','E9','E7','C1','C2','C3','C4'];
 
 const PAD=30,LW=230,RH=134;
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 const cv=document.getElementById('cv'),wrap=document.getElementById('wrap'),tabs=document.getElementById('tabs'),lbar=document.getElementById('lbar');
 let pi=0,fit=true,W=0,H=0,cur=-1;
 tabs.innerHTML=P.map((p,i)=>`<button type="button" role="tab" id="tab-${p.id}" aria-selected="${i==0}">${p.name}</button>`).join('');
-P.forEach((p,i)=>document.getElementById('tab-'+p.id).onclick=()=>render(i));
+P.forEach((p,i)=>document.getElementById('tab-'+p.id).onclick=()=>{man(false);render(i)});
+// Tab "Theo màn hình": danh sách chức năng của từng màn, thay chỗ sơ đồ
+const mh=document.createElement('div');mh.id='mh';mh.innerHTML=MH.trang();wrap.after(mh);
+tabs.insertAdjacentHTML('beforeend','<button type="button" role="tab" id="tab-mh" aria-selected="false">Theo màn hình</button>');
+document.getElementById('tab-mh').onclick=()=>man(true);
+function man(b){mh.classList.toggle('on',b);wrap.style.display=lbar.style.display=document.getElementById('fitb').style.display=b?'none':'';if(b){close();P.forEach(q=>document.getElementById('tab-'+q.id).setAttribute('aria-selected',false))}document.getElementById('tab-mh').setAttribute('aria-selected',b)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mf]'),s=e.target.closest('[data-buoc]');if(b)chucNang(b.dataset.mf);if(s)show(ORDER.indexOf(s.dataset.buoc))});
+function chucNang(id){MOCK.open(id,()=>{const k=MH.ke(id);if(k&&MH.F[k].i==MH.F[id].i)chucNang(k)})}
+
 
 function pt(id,s,f){const e=document.getElementById('n-'+id),x=e.offsetLeft,y=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
  return s=='r'?[x+w,y+h*(f||.5)]:s=='l'?[x,y+h*(f||.5)]:s=='t'?[x+w*(f||.5),y]:[x+w*(f||.5),y+h]}
 function render(i){
- pi=i;const p=P[i];P.forEach((q,j)=>document.getElementById('tab-'+q.id).setAttribute('aria-selected',j==i));
+ pi=i;const p=P[i];P.forEach((q,j)=>document.getElementById('tab-'+q.id).setAttribute('aria-selected',j==i&&!mh.classList.contains('on')));
  W=PAD+p.lanes.length*LW+70;H=p.rows*RH+20;
  cv.style.width=W+'px';cv.style.height=H+'px';
  const lx=Object.fromEntries(p.lanes.map((l,j)=>[l[0],PAD+j*LW]));
@@ -458,7 +475,7 @@ wrap.addEventListener('scroll',()=>{lbar.scrollLeft=wrap.scrollLeft});
 const pn=document.getElementById('pn'),pb=document.getElementById('pbody'),cnt=document.getElementById('cnt'),nx=document.getElementById('pnext');
 const sec=(h,a)=>a&&a.length?`<h3>${h}</h3><ul>${a.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';
 const KIND={undefined:'Bước chính',e:'Ngoại lệ',p:'Chạy suốt quy trình',s:'Thiết lập'};
-function show(i){cur=(i+ORDER.length)%ORDER.length;const n=byId[ORDER[cur]];const p=P.findIndex(q=>q.id==n.p);
+function show(i){if(mh.classList.contains('on'))man(false);cur=(i+ORDER.length)%ORDER.length;const n=byId[ORDER[cur]];const p=P.findIndex(q=>q.id==n.p);
  if(p!=pi)render(p);
  document.querySelectorAll('.n.on').forEach(e=>e.classList.remove('on'));const el=document.getElementById('n-'+n.id);el.classList.add('on');
  el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
@@ -470,7 +487,7 @@ function show(i){cur=(i+ORDER.length)%ORDER.length;const n=byId[ORDER[cur]];cons
  ${MOCK.has(n.id)||n.img.length?`<div class="scrs">${MOCK.has(n.id)?'<button type="button" class="scr" id="mkgo">Thử trên web O-Bee ›</button>':''}${n.img.length?`<button type="button" class="scr ${MOCK.has(n.id)?'alt':''}" id="scr">Ảnh màn hình thật (${n.img.length}) ›</button>`:''}</div>`:''}
  <h3>Vì sao cần bước này</h3><p class="t">${n.why}</p>
  ${sec('Hệ thống tự làm',n.auto)}${sec('Người làm',n.hum)}${sec('Sau bước này',n.after)}${sec('Quy tắc',n.rules)}
- ${n.iss?`<div class="iss"><b>Khi gặp sự cố:</b> ${n.iss}</div>`:''}`;
+ ${n.iss?`<div class="iss"><b>Khi gặp sự cố:</b> ${n.iss}</div>`:''}${MH.of(n.id)}`;
  const m=byId[ORDER[(cur+1)%ORDER.length]];
  nx.innerHTML=`Bước tiếp theo <button type="button" id="gonx">${m.id} · ${m.t} ›</button>`;
  document.getElementById('gonx').onclick=()=>show(cur+1);
@@ -486,7 +503,7 @@ document.getElementById('start').onclick=()=>show(0);
 
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');let L=[],li2=0;
 function lbOpen(a,i){L=a;li2=(i+a.length)%a.length;const k=L[li2];lbi.src='img/'+k+'.png';lbi.alt=CAP[k]||'';
- lbc.textContent=`${li2+1}/${L.length} · ${CAP[k]||''} (QT-WEB-AF-0${k.slice(2,4)})`;lb.classList.add('open')}
+ lbc.textContent=`${li2+1}/${L.length} · ${CAP[k]||''} ${/^af/.test(k)?` (QT-WEB-AF-0${k.slice(2,4)})`:''}`;lb.classList.add('open')}
 document.getElementById('lbp').onclick=()=>lbOpen(L,li2-1);
 document.getElementById('lbn').onclick=()=>lbOpen(L,li2+1);
 document.getElementById('lbx').onclick=()=>lb.classList.remove('open');
@@ -496,7 +513,7 @@ addEventListener('keydown',e=>{
  if(cur<0||MOCK.isOpen())return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});
 
 render(0);document.fonts?.ready.then(()=>render(pi));
-const dh=location.hash.match(/^#demo=(\w+)$/);if(dh&&MOCK.has(dh[1])&&byId[dh[1]]){show(ORDER.indexOf(dh[1]));mockFrom(dh[1])}
+const dh=location.hash.match(/^#demo=(\w+)$/);if(dh&&MH.F[dh[1]]){man(true);chucNang(dh[1])}else if(dh&&MOCK.has(dh[1])&&byId[dh[1]]){show(ORDER.indexOf(dh[1]));mockFrom(dh[1])}
 }
 </script>
 </body>

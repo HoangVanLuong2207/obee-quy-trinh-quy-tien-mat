@@ -8,7 +8,7 @@
 
   if (st.jump) {
     var mk = marks.filter(function (x) { return x.mark === st.step; })[0] || marks[0];
-    st.step = mk.mark; st.user = mk.user; st.pos = segEnd(mk.i); st.jump = false; save();
+    st.step = mk.mark; st.user = mk.user; st.pos = segEnd(mk.i); st.done = st.pos; st.jump = false; save();
     Object.keys(localStorage).forEach(function (k) { if (/^obee-vben|REMEMBER_ME|last-login/.test(k)) localStorage.removeItem(k); });
     Object.keys(mk.ls).forEach(function (k) { localStorage.setItem(k, mk.ls[k]); });
     var r = mk.route.replace(/^\/#/, '');
@@ -18,6 +18,10 @@
   // Đồng hồ của demo chạy từ lúc ghi, để ngày mặc định và kỳ báo cáo luôn khớp dữ liệu.
   var T0 = 0;
   REC.forEach(function (x) { if (x.b && (x.i <= st.pos || !T0)) (x.b.match(/"(?:created_at|updated_at|submitted_at|acted_at)":"[^"]+"/g) || []).forEach(function (s) { var v = Date.parse(s.split('":"')[1].slice(0, -1)); if (v > T0) T0 = v; }); });
+  // Cảnh đầu chưa có gì mới trong ngày ghi: lấy lúc chứng từ đầu tiên của luồng được tạo, trừ một phút.
+  var first = REC.filter(function (x) { return x.m === 'POST' && x.s === 201 && /"created_at":"/.test(x.b || ''); })[0];
+  if (first) T0 = Math.max(T0, Date.parse(first.b.match(/"created_at":"([^"]+)"/)[1]) - 120000);
+  if (REC[0] && REC[0].t0) T0 = Date.parse(REC[0].t0);
   if (T0) {
     var RealDate = Date, shift = T0 + 60000 - RealDate.now();
     var DemoDate = function () { var a = arguments; if (!new.target) return new RealDate(RealDate.now() + shift).toString(); return Reflect.construct(RealDate, a.length ? a : [RealDate.now() + shift], new.target); };
@@ -25,7 +29,32 @@
     RealDate.prototype.constructor = DemoDate; window.Date = DemoDate;
   }
 
+  // Luồng "cn-" ghi sẵn danh sách đầy đủ; bộ lọc, sắp xếp và phân trang tính ngay tại đây theo đúng cách máy chủ làm.
+  var TIM = { 'cash-proposals': ['code', 'title', 'requester.name'], 'cash-proposals/approvals': ['code', 'title', 'requester.name'], 'cash-entries': ['code', 'proposal.code', 'proposal.title', 'counterpart.name'], 'cash-fund-adjustments': ['code', 'reason', 'from_source.name', 'to_source.name'], 'cash-categories': ['name', 'code'], 'cash-category-groups': ['name', 'code'], 'cash-fund-sources': ['name', 'code'], 'cash-currencies': ['name', 'code'] };
+  function lay(o, k) { return k.split('.').reduce(function (v, n) { return v == null ? v : v[n]; }, o); }
+  function danhSach(path, q) {
+    var ten = path.replace('/api/', ''), sp = new URLSearchParams(q); if (!TIM[ten] || !sp.get('page')) return null;
+    var goc = REC.filter(function (x) { if (x.m !== 'GET' || x.p !== path || x.s !== 200) return false; var g = new URLSearchParams(x.q), la = []; g.forEach(function (v, k) { if (!/^(page|per_page|sort_by|sort_direction|scope)$/.test(k)) la.push(k); }); return g.get('per_page') === '100' && !la.length && g.get('scope') === sp.get('scope'); });
+    if (!goc.length) return null;
+    var truoc = goc.filter(function (x) { return x.i <= st.pos; }), x = truoc.length ? truoc[truoc.length - 1] : goc[0];
+    var L = JSON.parse(x.b).items, tt = sp.getAll('statuses[]');
+    if (tt.length) L = L.filter(function (o) { return tt.indexOf(o.status) >= 0; });
+    ['type', 'status', 'direction', 'fund_source_id', 'kind', 'currency_code', 'group_id', 'organization_id'].forEach(function (k) { var v = sp.get(k); if (v) L = L.filter(function (o) { return o[k] === v; }); });
+    var cap = sp.get('approval_step_key'); if (cap) L = L.filter(function (o) { return o.status === 'pending_approval' && o.current_approval_step && o.current_approval_step.step_key === cap; });
+    var tu = (sp.get('search') || '').toLowerCase(); if (tu) L = L.filter(function (o) { return TIM[ten].some(function (k) { return String(lay(o, k) || '').toLowerCase().indexOf(tu) >= 0; }); });
+    var cot = sp.get('sort_by'), chieu = sp.get('sort_direction') === 'desc' ? -1 : 1;
+    if (cot) { var gt = function (o) { var v = o[cot]; if (v && typeof v === 'object') v = v.name || v.code; return typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v) ? +v : v; };
+      L = L.slice().sort(function (a, b) { var m = gt(a), n = gt(b); if (m == null || n == null) return m == null ? (n == null ? 0 : 1) : -1; return chieu * (typeof m === 'string' ? m.localeCompare(n, 'vi') : m - n); }); }
+    var tr = +sp.get('page'), so = +sp.get('per_page') || 10, tong = L.length;
+    return { s: 200, ct: 'application/json', b: JSON.stringify({ items: L.slice((tr - 1) * so, tr * so), pagination: { page: tr, per_page: so, total: tong, has_next: tr * so < tong } }) };
+  }
+  function xep(q) { var a = []; new URLSearchParams(q).forEach(function (v, k) { a.push(k + '=' + v); }); return a.sort().join('&'); }
+
   function find(m, path, q) {
+    if (/^cn-/.test(st.tl) && m === 'GET') {
+      var ds = danhSach(path, q); if (ds) return ds;
+      if (/cash-reports/.test(path)) { var bc = REC.filter(function (x) { return x.m === m && x.p === path && xep(x.q) === xep(q); }); return bc[bc.length - 1] || null; }
+    }
     var mine = REC.filter(function (x) { return x.m && x.user === st.user; });
     if (m === 'GET') {
       var tries = [function (x) { return x.m === m && x.p === path && x.q === q; }, function (x) { return x.m === m && x.p === path; }];
@@ -112,6 +141,10 @@
   var realFetch = window.fetch;
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : input.url;
+    if (/^https:\/\/api\.iconify\.design\/lucide\.json/.test(url)) return realFetch('demo-rec/lucide.json').then(function (x) { return x.json(); }).then(function (all) {
+      var out = {}; new URL(url).searchParams.get('icons').split(',').forEach(function (n) { if (all.icons[n]) out[n] = all.icons[n]; });
+      return new Response(JSON.stringify({ prefix: 'lucide', width: all.width, height: all.height, icons: out }), { headers: { 'content-type': 'application/json' } });
+    });
     if (!MATCH.test(url)) return realFetch.apply(this, arguments);
     var method = ((init && init.method) || (input.method) || 'GET').toUpperCase();
     var r = answer(method, url);

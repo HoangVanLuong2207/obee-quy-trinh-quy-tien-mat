@@ -1,1 +1,0 @@
-import{t as e}from"./src-D9M-lzPk.js";import"./locales-BlKtlZB3.js";var t=new Set([`basic`,`owner`,`super-admin`]);function n(n){return t.has(n)?e(`roles.staticNames.${n}`):n}export{n as t};

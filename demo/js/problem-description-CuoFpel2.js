@@ -1,0 +1,1 @@
+import{k as e}from"./vue.runtime.esm-bundler-RLGo_TSr.js";import{t}from"./src-D9M-lzPk.js";import"./locales-HW6L35Vq.js";function n(n){return e(`div`,[e(`div`,n.detail),n.reference_code===null?null:e(`div`,{class:`mt-1 text-xs opacity-60`},t(`common.referenceCode`,{code:n.reference_code}))])}export{n as t};
