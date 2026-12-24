@@ -84,7 +84,7 @@ Object.assign(G,{
 'U1':[[['g:[data-testid=approval-route-create]','Bấm Tạo tuyến.'],['f:Tên tuyến','Nhập tên tuyến.','Tuyến Kho vận'],['x:Mã tuyến','Mã tự sinh theo tên, sửa được khi tạo.'],['b:Tạo tuyến','Bấm Tạo tuyến.'],['x:Các cấp duyệt','Tuyến mới có sẵn các cấp như tuyến mặc định để bạn chỉnh.']]],
 'U2':[[TUYEN,['g:[data-testid=approval-step-add]','Bấm Thêm cấp duyệt.'],['e:ol li:last-child input[data-testid=approval-step-name]','Đặt tên cấp.','!Giám đốc'],['g:ol li:last-child [data-testid=approval-step-approver-kind] .ant-segmented-item:last-child','Chọn duyệt theo Vai trò. Chọn Người nếu chỉ đích danh một người.'],['e:ol li:last-child [data-testid=approval-step-role]','Chọn vai trò duyệt.','Ban giám đốc'],['x:Có thay đổi chưa lưu','Kéo dấu sáu chấm đầu dòng để đổi thứ tự, bấm thùng rác để xóa cấp. Bấm Hủy để bỏ mọi thay đổi.'],LUUT,['x:Đã lưu tuyến phê duyệt','Đề xuất đang chờ duyệt vẫn đi theo tuyến cũ.']]],
 'U3':[[TUYEN,['e:[data-testid=approval-route-departments] input:not([type=checkbox])','Tìm đơn vị.','Customer'],['g:[data-testid=approval-route-departments] .ant-checkbox-input','Tích đơn vị cần dùng tuyến này.'],LUUT,['x:Đã lưu tuyến phê duyệt','Đề xuất mới của đơn vị này đi theo Tuyến Kho vận.']]],
-'U4':[[['g:[data-testid=print-template-placeholders-open]','Bấm Mã dùng trong mẫu.'],['x:so_phieu','Gõ các mã này vào ô Excel; khi in, hệ thống thay bằng dữ liệu của phiếu.'],['g:[data-testid=print-template-download-payment]','Tải mẫu Giấy đề nghị thanh toán về để sửa.'],['e:[data-testid=print-template-payment]','Tải mẫu đã sửa lên.','Giay de nghi thanh toan - Kho van.xlsx'],['x:Mẫu riêng','Tuyến này in theo mẫu riêng; tuyến khác vẫn dùng mẫu của công ty.'],['g:[data-testid=print-template-remove-payment]','Muốn quay về mẫu công ty thì bấm thùng rác.'],['g:.ant-popconfirm .ant-btn-primary','Xác nhận xóa mẫu riêng.'],['x:Đã xoá mẫu riêng','Phiếu lại in theo mẫu của công ty.']]],
+'U4':[[['g:[data-testid=print-template-placeholders-open]','Bấm Mã dùng trong mẫu.'],['x:so_phieu','Gõ các mã này vào ô Excel; khi in, hệ thống thay bằng dữ liệu của phiếu.'],['g:[data-testid=print-template-placeholders-open]','Bấm lần nữa để đóng bảng mã.'],['g:[data-testid=print-template-download-payment]','Tải mẫu Giấy đề nghị thanh toán về để sửa.'],['e:[data-testid=print-template-payment]','Tải mẫu đã sửa lên.','Giay de nghi thanh toan - Kho van.xlsx'],['x:Mẫu riêng','Tuyến này in theo mẫu riêng; tuyến khác vẫn dùng mẫu của công ty.'],['g:[data-testid=print-template-remove-payment]','Muốn quay về mẫu công ty thì bấm thùng rác.'],['g:.ant-popconfirm .ant-btn-primary','Xác nhận xóa mẫu riêng.'],['x:Đã xoá mẫu riêng','Phiếu lại in theo mẫu của công ty.']]],
 'U5':[[TUYEN,['g:[data-testid=approval-route-departments] .ant-checkbox-checked .ant-checkbox-input','Tuyến đang gán cho đơn vị thì không ngừng được. Bỏ tích đơn vị trước.'],LUUT,BACHAM,['c:Ngừng sử dụng','Bấm Ngừng sử dụng.'],['k:','Xác nhận ngừng.'],BACHAM,['c:Sử dụng lại','Bấm Sử dụng lại.'],['k:','Xác nhận.'],BACHAM,['c:Đặt làm mặc định','Bấm Đặt làm mặc định.'],['x:Đã đặt tuyến mặc định','Đơn vị không gán tuyến nào sẽ đi theo tuyến này. Mỗi loại chỉ có một tuyến mặc định.']]],
 'Z1':[[['g:[data-test=cash-require-attachment-payment]','Gạt công tắc Thanh toán khoản chi. Lưu ngay, không có nút Lưu.'],['x:Bắt buộc chứng từ','Từ giờ đề xuất thanh toán thiếu chứng từ sẽ không gửi được.'],['g:[data-test=cash-require-attachment-payment]','Gạt lại để tắt.']]],
 'Z2':[[['a:Chọn tháng cần khóa','Chọn tháng. Chỉ có các tháng đã kết thúc và chưa khóa.','11/2026'],['b:Khóa kỳ','Bấm Khóa kỳ.'],['k:','Đọc kỹ: khóa rồi không mở lại được.'],['x:đang chờ người đề nghị xác nhận','Tháng này còn khoản chưa xác nhận xong nên hệ thống chưa cho khóa. Nhắc người đề nghị xác nhận rồi khóa lại.']]]
@@ -94,12 +94,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .gd-r{position:absolute;box-sizing:border-box;border:3px solid #f59e0b;border-radius:9px;box-shadow:0 0 0 9999px rgba(12,22,44,.3);transition:left .18s,top .18s,width .18s,height .18s}
 .gd.open .gd-r{box-shadow:none}.gd.open .gd-c{visibility:hidden}
 .gd-c{position:absolute;width:310px;max-width:calc(100% - 20px);box-sizing:border-box;background:#fff;color:#16202e;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(10,20,40,.35);pointer-events:auto;font-size:15px;line-height:1.45}
-.gd-c b{display:block;font-size:13px;color:#9a5a00;margin-bottom:2px}.gd-c p{margin:0 0 10px}
+.gd-c b{display:block;font-size:13px;color:#9a5a00;margin-bottom:2px}.gd-c p{margin:0 0 10px}.gd-c p strong{font-weight:600}
 .gd-c div{display:flex;gap:8px;flex-wrap:wrap}.gd-c button{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid #b9c3d3;background:#fff;color:#16202e;cursor:pointer}
 .gd-c button.p{background:#1d5fd8;border-color:#1d5fd8;color:#fff}.gd-c button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.gd-r{transition:none}}
 </style>`);
 const CLICK='bkrtgc',LOOK='xw',norm=s=>s.replace(/\s+/g,' ').trim();
+const so=x=>x.replace(/[,\s]/g,'').toLowerCase(),dep=x=>/^\d{4,}$/.test(x)&&+x>9999?(+x).toLocaleString('en-US'):x;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let run=null;
 function stop(){if(run){clearInterval(run.timer);run.layer.remove();run=null}}
@@ -107,7 +108,7 @@ function start(id,scene,frame,host,onNext,nhan='Sang bước tiếp ›'){
  stop();const steps=G[id]&&G[id][scene];if(!steps)return;
  const layer=document.createElement('div');layer.className='gd';layer.innerHTML='<div class="gd-r"></div><div class="gd-c" role="status"></div>';host.appendChild(layer);
  const ring=layer.firstChild,card=layer.lastChild,r=run={layer,timer:0};
- let i=0,entered=-1,before='',lost=0,doc=null,busy=false,shown='',at0=0,born=0,files=0,ready=false;
+ let i=0,entered=-1,before='',lost=0,doc=null,busy=false,shown='',at0=0,born=0,files=0,ready=false,last='',same0=0,bam=0,cuon=0,lan=0,hop=false,dong=0;const sot=new Set();
  const W=()=>frame.contentWindow;
  const vis=e=>{if(!e)return false;const b=e.getBoundingClientRect();if(b.width<2||b.height<2)return false;const c=W().getComputedStyle(e);return c.visibility!='hidden'&&c.display!='none'};
  const all=(s,q)=>[...s.querySelectorAll(q)].filter(vis);
@@ -136,6 +137,8 @@ function start(id,scene,frame,host,onNext,nhan='Sang bước tiếp ›'){
   if(k=='c')return all(s,'*').filter(x=>norm(x.textContent)==a&&![...x.children].some(y=>vis(y)&&norm(y.textContent)==a))[0];
   const t=a.toLowerCase();let hit=null;const vung=[s,...all(doc,'.ant-notification-notice,.ant-message-notice')];for(const x of vung.flatMap(z=>all(z,'*')))if(norm(x.textContent).toLowerCase().includes(t)&&![...x.children].some(c=>vis(c)&&norm(c.textContent).toLowerCase().includes(t))){hit=x;break}
   return hit}
+ // khuất: ra ngoài khung cuộn, hoặc bị phần khác (chân hộp thoại, cột ghim) che
+ const khuat=el=>{const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+Math.min(b.height/2,200);if(x<0||y<0||x>W().innerWidth||y>W().innerHeight)return true;for(let p=el.parentElement;p&&p!==doc.body;p=p.parentElement){const c=W().getComputedStyle(p),q=p.getBoundingClientRect();if(c.overflowX!='visible'&&b.width<=q.width&&(b.left<q.left-2||b.right>q.right+2)||c.overflowY!='visible'&&b.height<=q.height&&(b.top<q.top-2||b.bottom>q.bottom+2))return true}const h=doc.elementFromPoint(x,y);return!!h&&!el.contains(h)&&!h.contains(el)&&!h.closest('.ant-notification,.ant-message,.ant-tooltip')};
  const kind=d=>CLICK.includes(d[0])?'click':LOOK.includes(d[0])?'look':'fill';
  const val=el=>{if(!el)return'';const num=el.querySelectorAll('.ant-input-number input');const n=num.length?[...num]:el.matches('input,textarea')?[el]:[...el.querySelectorAll('input:not([type=file]):not([type=search]),textarea')];const v=n.map(x=>x.value);
   if(v.length>1&&v.some(x=>!x))return'';return v.join('|')+[...el.querySelectorAll('.ant-select-selection-item')].map(x=>x.textContent).join('|')+(el.querySelector('input[type=file]')?[...el.querySelectorAll('.ant-upload-list-item-done,.ant-tag')].map(x=>'tệp').join('|')+(/Mẫu riêng/.test(el.textContent)?'tệp':''):'')};
@@ -153,9 +156,22 @@ function start(id,scene,frame,host,onNext,nhan='Sang bước tiếp ›'){
   else if(pick){const x=pick.querySelector('input');mouse(x,'mousedown');x.focus();x.click();await wait(200);setText(x,s);await wait(100);x.dispatchEvent(new (W().KeyboardEvent)('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));await wait(100);x.blur()}
   else for(const x of el.matches('input,textarea')?[el]:el.querySelectorAll('.ant-input-number').length?el.querySelectorAll('.ant-input-number input'):el.querySelectorAll('input,textarea')){setText(x,s);x.blur()}
   await wait(250)}
- function hook(d){doc=d;d.addEventListener('click',e=>{if(run!==r||busy)return;
-   for(let j=i;j<steps.length;j++){const t=steps[j][0],el=kind(t)=='click'&&find(t);if(el&&el.contains(e.target)){go(j+1);return}}},true)}
- function go(n){i=n;entered=-1;lost=0;if(i>=steps.length)done()}
+ // vùng bấm rộng hơn chữ: bấm vào mép nút vẫn tính
+ const near=el=>el.closest('button,a,label,[role=menuitem],[role=tab],.ant-dropdown-menu-item,.vxe-cell--sort')||el;
+ const cham=(j,x)=>{const el=find(steps[j][0]);return el&&(el.contains(x)||kind(steps[j][0])=='click'&&near(el).contains(x))};
+ function hook(d){doc=d;
+  d.addEventListener('click',e=>{if(run!==r||busy||Date.now()-bam<120)return; // bấm vào nhãn sinh thêm một cú bấm vào ô chọn: chỉ tính một
+   for(let j=i;j<steps.length;j++)if(kind(steps[j][0])=='click'){if(cham(j,e.target)){bam=Date.now();go(j+1);return}if(find(steps[j][0]))return}},true);
+  // người dùng chuyển sang ô của việc sau: đi theo họ
+  const theo=x=>{if(run!==r||busy)return;for(let j=i;j<steps.length&&kind(steps[j][0])!='click';j++)if(kind(steps[j][0])=='fill'&&cham(j,x)){if(j>i){for(let m=i;m<j;m++)if(kind(steps[m][0])=='fill'&&steps[m][2]&&!val(find(steps[m][0])))sot.add(m);go(j)}return}};
+  d.addEventListener('mousedown',e=>theo(e.target),true);
+  d.addEventListener('keyup',e=>{if(e.key=='Tab')theo(e.target)},true);
+  // gõ Enter trong ô lọc thay cho nút Tìm kiếm
+  d.addEventListener('keydown',e=>{if(run!==r||busy||e.key!='Enter'||e.isComposing||!e.target.matches('input')||scope()!==doc.body)return;for(let j=i;j<=i+1&&j<steps.length;j++)if(steps[j][0]=='b:Tìm kiếm'&&(j==i||cham(i,e.target))){go(j+1);return}},true)}
+ function go(n){
+  // sắp tới nút bấm mà còn ô bị bỏ lại phía trước: nhắc điền, mỗi ô một lần
+  if(sot.size&&n>i&&steps[n]&&kind(steps[n][0])=='click'&&kind(steps[i][0])!='click'){for(const m of [...sot].sort((a,b)=>a-b)){sot.delete(m);const el=find(steps[m][0]);if(el&&!val(el)){n=m;break}}}
+  i=n;entered=-1;lost=0;last='';same0=0;cuon=0;lan=0;if(i>=steps.length)done()}
  function done(){i=steps.length;place(null);paint('Xong','Bạn đã làm hết các việc của phần này.',[['Làm lại',()=>onNext('again')],[nhan,()=>onNext('next'),1]])}
  function paint(h,t,bs){const key=h+t+bs.map(b=>b[0]);if(key==shown)return;shown=key;card.innerHTML=`<b>${h}</b><p>${t}</p><div></div>`;const w=card.lastChild;for(const [l,f,p] of bs){const b=document.createElement('button');b.type='button';b.textContent=l;if(p)b.className='p';b.onclick=f;w.appendChild(b)}}
  function place(el){
@@ -172,9 +188,9 @@ function start(id,scene,frame,host,onNext,nhan='Sang bước tiếp ›'){
  async function help(){if(busy)return;const [d,,s]=steps[i],el=find(d);if(!el)return;busy=true;const at=i;
   try{if(kind(d)=='click'){if(/route-menu/.test(d))await wait(1000);mouse(el,'mousedown');mouse(el,'mouseup');el.click();go(at+1)}else{for(let q=0;q<8;q++){const now=find(d);if(now)await fill(now,s);if(d[0]=='m'){await wait(600);break}for(let z=0;z<8&&d[0]=='u'&&!val(find(d));z++)await wait(250);if(val(find(d)))break;await wait(250)}if(run===r&&i==at&&(d[0]=='m'||val(find(d))))go(at+1)}}finally{busy=false}}
  function tick(){if(run!==r)return;let d;try{d=frame.contentDocument}catch(e){return stop()}
-  if(!d||!d.body||d.readyState=='loading'||!d.querySelector('#app')?.children.length||!d.querySelector('main,.vxe-table,[role=tab]'))return;if(d!==doc){born=Date.now();files=0;ready=false;hook(d);i=0;entered=-1;shown=''}
+  if(!d||!d.body||d.readyState=='loading'||!d.querySelector('#app')?.children.length||!d.querySelector('main,.vxe-table,[role=tab]'))return;if(d!==doc){born=Date.now();files=0;ready=false;lost=0;hook(d);i=0;entered=-1;shown=''}
   // web tải nốt các hộp thoại sau khi bảng hiện; bấm sớm hơn thì hộp chưa sẵn sàng
-  const loaded=W().performance.getEntriesByType('resource').length;if(loaded!=files){files=loaded;born=Date.now()}
+  const loaded=W().performance.getEntriesByType('resource').length;if(loaded!=files){files=loaded;born=Date.now();if(lost)lost=born}
   if(!ready){if(Date.now()-born<1400)return;ready=true}
   layer.classList.toggle('open',!busy&&dropOpen());
   if(i>=steps.length)return done();
@@ -183,17 +199,29 @@ function start(id,scene,frame,host,onNext,nhan='Sang bước tiếp ›'){
    if(!lost)lost=Date.now();
    // màn hẹp: bộ lọc nằm sau nút Bộ lọc
    if(/-filter-|^i:|^b:(Tìm kiếm|Đặt lại)$/.test(t)&&Date.now()-lost>600){const o=all(scope(),'button').find(x=>/^Bộ lọc/.test(name(x)));if(o){paint('Mở bộ lọc','Trên màn hẹp, bấm Bộ lọc để thấy các ô tìm kiếm.',[['Làm giúp tôi',()=>o.click()]]);place(o,1);return}}
-   if(Date.now()-lost>(i&&kind(steps[i-1][0])=='click'?6000:2500)){for(let j=i-1;j>=0;j--)if(kind(steps[j][0])!='look'&&find(steps[j][0])){go(j);return}
-    if(i+1<steps.length&&kind(steps[i][0])!='look'&&find(steps[i+1][0])){go(i+1);return}
-    if(entered!=-1||i){place(null);paint('Bạn đang ở chỗ khác','Đóng hộp thoại đang mở để quay lại, hoặc bấm Làm lại.',[['Làm lại',()=>onNext('again')]])}}
+   const cho=Date.now()-lost,truoc=()=>{for(let j=i-1;j>=0;j--)if(kind(steps[j][0])!='look'&&find(steps[j][0]))return j;return -1};
+   // việc chỉ để xem: chỗ cần xem tự mất (thông báo tắt) thì vẫn giữ lời, không lùi
+   if(k=='look'&&(entered==i||cho>4000)){place(null);paint(`Việc ${i+1}/${steps.length}`,text,[[i==steps.length-1?'Xong':'Tiếp ›',()=>go(i+1),1]]);return}
+   if(entered==i){ // đang thấy rồi mất: đã sang màn sau, hoặc đã đóng hộp thoại
+    if(cho>400&&i+1<steps.length&&find(steps[i+1][0])){go(i+1);return}
+    if(cho>2500){const j=truoc();if(j>=0){go(j);return}}}
+   if(cho>6000){place(null);const j=truoc();paint('Chưa thấy chỗ cần làm','Việc này: '+text+' Màn hình đang mở không có chỗ đó.',[...(j>=0?[['Quay lại việc '+(j+1),()=>go(j)]]:[]),['Bỏ qua việc này',()=>go(i+1)],['Làm lại từ đầu',()=>onNext('again')]])}
+   else if(cho>1200){place(null);paint('Đang mở…','Chờ màn hình tải xong.',[])}
    else ring.style.display='none';return}
   lost=0;
-  if(entered!=i){entered=i;at0=Date.now();before=val(el)}
+  // biểu mẫu đã bị đóng giữa chừng (ngoài trang có thể có nút trùng tên): về việc mở lại biểu mẫu
+  if(entered==i&&hop&&k!='look'&&scope()===doc.body){if(!dong)dong=Date.now();if(Date.now()-dong>1500){for(let j=0;j<i;j++)if(kind(steps[j][0])=='click'&&find(steps[j][0])){sot.clear();go(j);return}}}else dong=0;
+  if(entered!=i){entered=i;hop=scope()!==doc.body;dong=0;at0=Date.now();before=val(el);
+   // ô đã có đúng giá trị (người dùng nhập trước, hoặc biểu mẫu điền sẵn): coi như xong
+   if(k=='fill'&&sample&&before&&(sample[0]!='!'||so(before).includes(so(sample.slice(1))))){go(i+1);return}}
   // hộp thoại đang mở còn xê dịch, nên trong giây đầu thấy khuất thì cuộn lại
-  if(Date.now()-at0<1500){const b=el.getBoundingClientRect(),H=W().innerHeight;if(b.top<0||b.bottom>H)el.scrollIntoView({block:b.height>H?'start':'center'})}
-  if(k=='fill'&&!busy){const v=val(el);if(v&&v!=before&&!dropOpen()&&!(el.contains(doc.activeElement)&&/INPUT|TEXTAREA/.test(doc.activeElement.tagName)&&!doc.activeElement.readOnly&&doc.activeElement.type!='search')){go(i+1);return}}
+  if(lan<4&&Date.now()-cuon>350&&!dropOpen()&&khuat(el)){cuon=Date.now();lan++;const b=el.getBoundingClientRect();el.scrollIntoView({block:b.height>W().innerHeight?'start':'center',inline:'center'})}
+  if(k=='fill'&&!busy){const v=val(el),x=doc.activeElement;if(v!=last){last=v;same0=Date.now()}
+   // còn con trỏ trong ô thì chờ ngừng gõ một chút
+   const go1=el.contains(x)&&/INPUT|TEXTAREA/.test(x.tagName)&&!x.readOnly&&x.type!='search';
+   if(v&&v!=before&&!dropOpen()&&(!go1||Date.now()-same0>1300)){go(i+1);return}}
   const bs=[];if(k=='click'||sample)bs.push(['Làm giúp tôi',help]);if(k=='look'||k=='fill'&&val(el))bs.push([i==steps.length-1?'Xong':'Tiếp ›',()=>go(i+1),1]);
-  paint(`Việc ${i+1}/${steps.length}`,text,bs);place(el)}
+  const vd=k=='fill'&&sample&&!/^(today|\d{6})$|\.(png|xlsx)$/.test(sample)?` Ví dụ: <strong>${dep(sample.replace(/^!/,''))}</strong>`:'';paint(`Việc ${i+1}/${steps.length}`,text+vd,bs);place(el)}
  r.timer=setInterval(tick,150)}
 return{start,stop,has:(id,k)=>!!(G[id]&&G[id][k]),G}
 })();
